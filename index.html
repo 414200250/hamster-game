@@ -4,119 +4,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的療癒倉鼠</title>
+<title>我的小倉鼠之家</title>
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: "Microsoft JhengHei", sans-serif;
-  background: linear-gradient(135deg, #fff0df, #fce5ed);
-  color: #795b50;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.game {
-  width: min(900px, 100%);
-  background: #fffaf4;
-  border: 5px solid #fff;
-  border-radius: 28px;
-  box-shadow: 0 12px 35px #a8786330;
-  padding: 24px;
-}
-
-h1 {
-  text-align: center;
-  margin: 0 0 8px;
-  color: #bd866d;
-}
-
-.subtitle {
-  text-align: center;
-  color: #b69a8b;
-  margin-bottom: 20px;
-}
-
-.scene {
-  height: 360px;
-  position: relative;
   overflow: hidden;
-  border-radius: 22px;
-  background: linear-gradient(#fff1d9 0%, #fce8ce 75%, #e8c9a3 75%);
-  border: 3px solid #f5dfc8;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f7e8d6;
+  color: #795b50;
+  user-select: none;
 }
 
-.window {
-  position: absolute;
-  width: 100px;
-  height: 110px;
-  top: 25px;
-  right: 35px;
-  border: 8px solid #fffaf4;
-  border-radius: 15px;
-  background: #c8e7ed;
-  box-shadow: inset 0 0 0 3px #e5c6a8;
+#house {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 500px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 85%, #fff4df 0%, transparent 65%),
+    linear-gradient(#f9e8d6 0%, #f5dfc6 65%, #dfbd91 65%);
 }
 
-.sun {
+.wall {
   position: absolute;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: #ffe08a;
-  top: 18px;
-  right: 15px;
-}
-
-.plant {
-  position: absolute;
-  bottom: 75px;
-  left: 25px;
-  font-size: 55px;
-}
-
-.food {
-  position: absolute;
-  bottom: 70px;
-  right: 35px;
-  font-size: 35px;
+  inset: 0 0 35% 0;
+  background:
+    radial-gradient(circle at 15% 20%, #fff9ee 0 3px, transparent 4px),
+    radial-gradient(circle at 75% 40%, #fff9ee 0 3px, transparent 4px),
+    linear-gradient(135deg, #fff0df, #f7dfca);
+  background-size: 75px 75px, 90px 90px, auto;
 }
 
 .floor {
   position: absolute;
   bottom: 0;
+  left: 0;
   width: 100%;
-  height: 25%;
-  background: repeating-linear-gradient(
-    90deg,
-    #e8c49b 0px,
-    #e8c49b 35px,
-    #dfb88c 36px,
-    #dfb88c 38px
-  );
+  height: 36%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #dfbd91 0 50px,
+      #d8b386 51px 53px
+    );
+  border-top: 12px solid #c99e73;
 }
 
-.hamster {
+.bedding {
   position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 5%;
+  height: 27%;
+  border-radius: 45% 45% 10% 10%;
+  background:
+    radial-gradient(ellipse, #f5dfb8 0 3px, transparent 4px),
+    radial-gradient(ellipse, #e8cc9d 0 4px, transparent 5px);
+  background-size: 25px 20px, 32px 25px;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.topbar {
+  position: absolute;
+  top: 15px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.title {
+  background: #fffaf0eF;
+  padding: 12px 20px;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #8a654222;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.clock {
+  background: #fffaf0eF;
+  padding: 10px 16px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
+.window {
+  position: absolute;
+  top: 85px;
+  right: 8%;
+  width: 150px;
+  height: 165px;
+  border: 12px solid #fffaf0;
+  border-radius: 20px;
+  background: linear-gradient(#bde5ed, #e5f3df);
+  box-shadow: 0 5px 10px #98775a22;
+}
+
+.window:before, .window:after {
+  content: "";
+  position: absolute;
+  background: #fffaf0;
+}
+
+.window:before {
+  width: 8px;
+  height: 100%;
+  left: 50%;
+}
+
+.window:after {
+  height: 8px;
+  width: 100%;
+  top: 50%;
+}
+
+.sun {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: #ffe18c;
+  border-radius: 50%;
+  top: 20px;
+  right: 20px;
+}
+
+.plant {
+  position: absolute;
+  left: 4%;
+  bottom: 34%;
+  font-size: 65px;
+  z-index: 2;
+}
+
+.toy {
+  position: absolute;
+  left: 23%;
+  bottom: 10%;
+  font-size: 40px;
+  z-index: 2;
+}
+
+.bowl {
+  position: absolute;
+  right: 26%;
+  bottom: 9%;
+  width: 75px;
+  height: 38px;
+  border-radius: 8px 8px 35px 35px;
+  background: #d99a87;
+  border: 4px solid #bd806f;
+  z-index: 2;
+  text-align: center;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.bottle {
+  position: absolute;
+  right: 8%;
+  bottom: 33%;
+  width: 38px;
+  height: 110px;
+  border-radius: 18px 18px 8px 8px;
+  background: #d6edf1;
+  border: 4px solid #fff;
+  z-index: 3;
+}
+
+.bottle:before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 22px;
+  background: #d6edf1;
+  border: 3px solid #fff;
+  top: -18px;
+  left: 5px;
+  border-radius: 6px;
+}
+
+.bottle:after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 6px;
+  background: #aaa;
+  bottom: -10px;
+  left: 25px;
+  transform: rotate(20deg);
+  border-radius: 5px;
+}
+
+.wheel {
+  position: absolute;
+  left: 10%;
+  bottom: 9%;
   width: 150px;
   height: 150px;
-  left: 40%;
-  top: 48%;
-  transform: translate(-50%, -50%);
+  border: 12px solid #d5a27d;
+  border-radius: 50%;
+  background: #f8e5cf;
+  box-shadow: inset 0 0 0 5px #f1c9a4, 0 5px 8px #76512a22;
   z-index: 3;
-  transition: left 1.2s ease-in-out, top 1.2s ease-in-out;
 }
 
-.hamster svg {
+.wheel:before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ad7858;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wheel-spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 120px;
+  background: #dfb48e;
+  transform: translate(-50%, -50%);
+}
+
+.wheel-spoke:nth-child(2) { transform: translate(-50%, -50%) rotate(45deg); }
+.wheel-spoke:nth-child(3) { transform: translate(-50%, -50%) rotate(90deg); }
+.wheel-spoke:nth-child(4) { transform: translate(-50%, -50%) rotate(135deg); }
+
+.wheel.running {
+  animation: wheelSpin .35s linear infinite;
+}
+
+@keyframes wheelSpin {
+  to { transform: rotate(360deg); }
+}
+
+.nest {
+  position: absolute;
+  right: 12%;
+  bottom: 7%;
+  width: 175px;
+  height: 115px;
+  background: #bd8d67;
+  border-radius: 48% 48% 20% 20%;
+  border: 8px solid #a97855;
+  z-index: 3;
+  box-shadow: inset 0 -12px #a97855;
+}
+
+.nest:before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 43px;
+  background: #f2d7b7;
+  border-radius: 50% 50% 0 0;
+  bottom: -2px;
+  left: 34px;
+}
+
+.nest-label {
+  position: absolute;
+  top: -28px;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: #8d6248;
+}
+
+#hamster {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  cursor: grab;
+  touch-action: none;
+}
+
+#hamster.dragging { cursor: grabbing; z-index: 30; }
+
+.hamster-svg {
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
 }
 
 .hamster-body {
@@ -124,8 +309,16 @@ h1 {
   transform-origin: center;
 }
 
-.hamster.walking .hamster-body {
-  animation: bodyBounce 0.32s infinite alternate ease-in-out;
+#hamster.walking .hamster-body {
+  animation: bounce .3s infinite alternate;
+}
+
+#hamster.walking .foot-left {
+  animation: legA .3s infinite alternate;
+}
+
+#hamster.walking .foot-right {
+  animation: legB .3s infinite alternate;
 }
 
 .foot-left, .foot-right {
@@ -133,479 +326,671 @@ h1 {
   transform-origin: center;
 }
 
-.hamster.walking .foot-left {
-  animation: footLeft 0.32s infinite alternate ease-in-out;
-}
-
-.hamster.walking .foot-right {
-  animation: footRight 0.32s infinite alternate ease-in-out;
-}
-
-.hamster.walking .hand-left {
-  animation: footRight 0.32s infinite alternate ease-in-out;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.hamster.walking .hand-right {
-  animation: footLeft 0.32s infinite alternate ease-in-out;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes bodyBounce {
-  from { transform: translateY(0) rotate(-2deg); }
+@keyframes bounce {
   to { transform: translateY(-5px) rotate(2deg); }
 }
 
-@keyframes footLeft {
-  from { transform: rotate(-25deg) translateY(-2px); }
+@keyframes legA {
   to { transform: rotate(25deg) translateY(2px); }
 }
 
-@keyframes footRight {
-  from { transform: rotate(25deg) translateY(2px); }
+@keyframes legB {
   to { transform: rotate(-25deg) translateY(-2px); }
 }
 
-.hamster.sleeping .hamster-body {
-  animation: sleeping 1.5s infinite alternate;
+#hamster.sleeping .eyes-open { display: none; }
+#hamster.sleeping .eyes-closed { display: block; }
+.eyes-closed { display: none; }
+
+#hamster.sleeping .hamster-body {
+  animation: sleepy .9s infinite alternate;
 }
 
-@keyframes sleeping {
-  from { transform: scale(1); }
-  to { transform: scale(0.96); }
+@keyframes sleepy {
+  to { transform: scale(.97) translateY(3px); }
 }
 
-.hamster.sleeping::after {
-  content: "Z z z";
+#hamster.running .hamster-body {
+  animation: bounce .22s infinite alternate;
+}
+
+#hamster.angry .hamster-body {
+  animation: angry .12s infinite alternate;
+}
+
+@keyframes angry {
+  to { transform: translateX(4px) rotate(5deg); }
+}
+
+.heart {
   position: absolute;
-  top: 0;
-  right: 5px;
-  font-size: 23px;
-  color: #a58cbd;
-  animation: float 1.5s infinite alternate;
+  font-size: 25px;
+  pointer-events: none;
+  animation: heartUp 1s forwards;
+  z-index: 40;
 }
 
-@keyframes float {
-  from { transform: translateY(5px); opacity: .5; }
-  to { transform: translateY(-10px); opacity: 1; }
+@keyframes heartUp {
+  to { transform: translateY(-65px) scale(1.5); opacity: 0; }
 }
 
-.speech {
+#dustLayer {
   position: absolute;
-  top: 15px;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.dust {
+  position: absolute;
+  font-size: 21px;
+  opacity: .75;
+  filter: grayscale(.7);
+}
+
+#tool {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  z-index: 100;
+  font-size: 48px;
+  transform: translate(-50%, -50%);
+}
+
+#tool.active { display: block; }
+
+#toolbar {
+  position: absolute;
   left: 50%;
+  bottom: 15px;
   transform: translateX(-50%);
-  background: white;
-  padding: 9px 18px;
+  display: flex;
+  gap: 10px;
+  z-index: 50;
+  background: #fffaf0eF;
+  padding: 10px;
   border-radius: 20px;
-  box-shadow: 0 3px 8px #00000012;
+  box-shadow: 0 4px 15px #795b5022;
+}
+
+button {
+  border: 0;
+  border-radius: 13px;
+  background: #f1d5c1;
+  color: #765748;
+  padding: 11px 16px;
+  font: inherit;
   font-size: 14px;
-  z-index: 5;
+  cursor: pointer;
+  transition: .15s;
   white-space: nowrap;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 20px 0;
+button:hover {
+  background: #e9c1a6;
+  transform: translateY(-2px);
+}
+
+button.active {
+  background: #d99b7b;
+  color: white;
+}
+
+#status {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffaf0ed;
+  padding: 9px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 25;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #795b5018;
+}
+
+#stats {
+  position: absolute;
+  top: 75px;
+  left: 18px;
+  width: 180px;
+  z-index: 20;
+  background: #fffaf0eF;
+  padding: 13px;
+  border-radius: 16px;
 }
 
 .stat {
-  background: #fff0e5;
-  padding: 12px;
-  border-radius: 15px;
-  text-align: center;
-}
-
-.stat-name {
-  font-size: 13px;
-  margin-bottom: 7px;
+  margin: 7px 0;
+  font-size: 12px;
 }
 
 .bar {
-  height: 10px;
-  background: #ead9cf;
+  height: 8px;
+  background: #eadbd0;
   border-radius: 10px;
   overflow: hidden;
+  margin-top: 4px;
 }
 
 .fill {
   height: 100%;
-  width: 70%;
-  background: #e9a77f;
+  width: 80%;
+  background: #dfa17e;
   border-radius: 10px;
-  transition: width .3s;
 }
 
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-}
-
-button {
-  border: none;
-  border-radius: 15px;
-  background: #f4d7c5;
-  color: #795b50;
-  padding: 13px 5px;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .2s;
-  font-family: inherit;
-}
-
-button:hover {
-  background: #edc2a8;
-  transform: translateY(-3px);
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-.message {
-  text-align: center;
-  min-height: 25px;
-  margin-top: 17px;
-  color: #b58b77;
-  font-size: 14px;
-}
-
-@media (max-width: 600px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .buttons {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .scene {
-    height: 300px;
-  }
+@media(max-width: 650px) {
+  .title { font-size: 15px; padding: 9px; }
+  .clock { font-size: 11px; }
+  #stats { width: 130px; top: 65px; left: 8px; padding: 8px; }
+  .wheel { width: 110px; height: 110px; }
+  .wheel-spoke { height: 85px; }
+  .nest { width: 130px; height: 90px; }
+  #toolbar { gap: 5px; bottom: 8px; padding: 6px; }
+  button { padding: 9px 8px; font-size: 12px; }
+  #status { bottom: 65px; font-size: 12px; }
 }
 </style>
 </head>
 
 <body>
-<div class="game">
+<div id="house">
+  <div class="wall"></div>
+  <div class="floor"></div>
+  <div class="bedding"></div>
 
-  <h1>🐹 我的療癒倉鼠</h1>
-  <div class="subtitle">每天陪小倉鼠度過快樂時光 ♡</div>
+  <div class="topbar">
+    <div class="title">🐹 我的倉鼠小天地</div>
+    <div class="clock" id="clock">☀️ 倉鼠的家</div>
+  </div>
 
-  <div class="scene" id="scene">
-    <div class="window">
-      <div class="sun"></div>
-    </div>
+  <div class="window"><div class="sun"></div></div>
+  <div class="plant">🪴</div>
+  <div class="toy">🧸</div>
 
-    <div class="plant">🪴</div>
-    <div class="food">🥕</div>
-    <div class="floor"></div>
+  <div class="wheel" id="wheel">
+    <div class="wheel-spoke"></div>
+    <div class="wheel-spoke"></div>
+    <div class="wheel-spoke"></div>
+    <div class="wheel-spoke"></div>
+  </div>
 
-    <div class="speech" id="speech">你好！今天也要一起玩！</div>
+  <div class="bottle" title="飲水器"></div>
+  <div class="bowl" title="食盆">🌻</div>
 
-    <div class="hamster" id="hamster">
-      <svg viewBox="0 0 150 150">
-        <g class="hamster-body">
+  <div class="nest" id="nest">
+    <div class="nest-label">🏠 睡覺的小窩</div>
+  </div>
 
-          <!-- 身體 -->
-          <ellipse cx="75" cy="95" rx="48" ry="39"
-            fill="#d9a477"/>
+  <div id="dustLayer"></div>
 
-          <ellipse cx="75" cy="100" rx="35" ry="28"
-            fill="#fff0d9"/>
+  <div id="hamster">
+    <svg class="hamster-svg" viewBox="0 0 150 150">
+      <g class="hamster-body">
+        <ellipse cx="75" cy="96" rx="48" ry="39" fill="#d9a477"/>
+        <ellipse cx="75" cy="102" rx="34" ry="27" fill="#fff0d9"/>
 
-          <!-- 耳朵 -->
-          <circle cx="42" cy="42" r="19" fill="#d9a477"/>
-          <circle cx="42" cy="42" r="10" fill="#f4b6ae"/>
+        <circle cx="42" cy="42" r="19" fill="#d9a477"/>
+        <circle cx="42" cy="42" r="10" fill="#f4b6ae"/>
+        <circle cx="108" cy="42" r="19" fill="#d9a477"/>
+        <circle cx="108" cy="42" r="10" fill="#f4b6ae"/>
 
-          <circle cx="108" cy="42" r="19" fill="#d9a477"/>
-          <circle cx="108" cy="42" r="10" fill="#f4b6ae"/>
+        <ellipse cx="75" cy="68" rx="46" ry="39" fill="#e7b98f"/>
+        <ellipse cx="75" cy="84" rx="31" ry="19" fill="#fff0dc"/>
 
-          <!-- 頭 -->
-          <ellipse cx="75" cy="68" rx="46" ry="39"
-            fill="#e7b98f"/>
-
-          <ellipse cx="75" cy="83" rx="31" ry="19"
-            fill="#fff0dc"/>
-
-          <!-- 眼睛 -->
-          <circle cx="59" cy="67" r="4" fill="#59443a"/>
-          <circle cx="91" cy="67" r="4" fill="#59443a"/>
-
-          <!-- 腮紅 -->
-          <ellipse cx="43" cy="82" rx="9" ry="5"
-            fill="#efa8a2" opacity=".7"/>
-          <ellipse cx="107" cy="82" rx="9" ry="5"
-            fill="#efa8a2" opacity=".7"/>
-
-          <!-- 鼻子 -->
-          <path d="M70 78 Q75 73 80 78 Q75 85 70 78"
-            fill="#bd7775"/>
-
-          <!-- 嘴巴 -->
-          <path d="M75 84 Q69 91 65 85 M75 84 Q81 91 85 85"
-            stroke="#795b50" stroke-width="2"
-            fill="none" stroke-linecap="round"/>
-
-          <!-- 手 -->
-          <ellipse class="hand-left" cx="43" cy="105"
-            rx="11" ry="7" fill="#f6d5b6"/>
-          <ellipse class="hand-right" cx="107" cy="105"
-            rx="11" ry="7" fill="#f6d5b6"/>
-
-          <!-- 腳 -->
-          <ellipse class="foot-left" cx="57" cy="127"
-            rx="13" ry="7" fill="#eaa99d"/>
-          <ellipse class="foot-right" cx="93" cy="127"
-            rx="13" ry="7" fill="#eaa99d"/>
-
+        <g class="eyes-open">
+          <circle cx="59" cy="68" r="4" fill="#59443a"/>
+          <circle cx="91" cy="68" r="4" fill="#59443a"/>
         </g>
-      </svg>
-    </div>
+
+        <g class="eyes-closed" fill="none" stroke="#59443a"
+           stroke-width="2.5" stroke-linecap="round">
+          <path d="M53 69 Q59 75 65 69"/>
+          <path d="M85 69 Q91 75 97 69"/>
+        </g>
+
+        <ellipse cx="43" cy="83" rx="9" ry="5" fill="#efa8a2" opacity=".7"/>
+        <ellipse cx="107" cy="83" rx="9" ry="5" fill="#efa8a2" opacity=".7"/>
+        <path d="M70 78 Q75 73 80 78 Q75 85 70 78" fill="#bd7775"/>
+        <path d="M75 84 Q69 91 65 85 M75 84 Q81 91 85 85"
+          stroke="#795b50" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <ellipse cx="43" cy="105" rx="11" ry="7" fill="#f6d5b6"/>
+        <ellipse cx="107" cy="105" rx="11" ry="7" fill="#f6d5b6"/>
+        <ellipse class="foot-left" cx="57" cy="127" rx="13" ry="7" fill="#eaa99d"/>
+        <ellipse class="foot-right" cx="93" cy="127" rx="13" ry="7" fill="#eaa99d"/>
+      </g>
+    </svg>
   </div>
 
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-name">🍓 飽食度</div>
-      <div class="bar"><div class="fill" id="hunger"></div></div>
-    </div>
+  <div id="status">小倉鼠正在探索新家！</div>
 
-    <div class="stat">
-      <div class="stat-name">💗 心情</div>
-      <div class="bar"><div class="fill" id="happy"></div></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-name">⚡ 體力</div>
-      <div class="bar"><div class="fill" id="energy"></div></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-name">🫧 清潔度</div>
-      <div class="bar"><div class="fill" id="clean"></div></div>
-    </div>
+  <div id="stats">
+    <div class="stat">🍓 飽食度<div class="bar"><div class="fill" id="hunger"></div></div></div>
+    <div class="stat">💗 心情<div class="bar"><div class="fill" id="happy"></div></div></div>
+    <div class="stat">⚡ 體力<div class="bar"><div class="fill" id="energy"></div></div></div>
+    <div class="stat">🫧 環境整潔<div class="bar"><div class="fill" id="clean"></div></div></div>
   </div>
 
-  <div class="buttons">
-    <button onclick="feed()">🍓 餵食</button>
-    <button onclick="pet()">💗 摸摸</button>
-    <button onclick="play()">🎾 玩耍</button>
-    <button onclick="cleanCage()">🧹 清潔</button>
-    <button onclick="sleep()">🌙 睡覺</button>
+  <div id="toolbar">
+    <button id="feedBtn" onclick="toggleFeed()">🌻 餵食</button>
+    <button id="cleanBtn" onclick="toggleClean()">🧹 清潔</button>
+    <button onclick="wakeOrWait()">🌙 睡覺</button>
   </div>
 
-  <div class="message" id="message">
-    小倉鼠正在等你陪牠玩！
-  </div>
-
+  <div id="tool"></div>
 </div>
 
 <script>
+const house = document.getElementById("house");
 const hamster = document.getElementById("hamster");
-const scene = document.getElementById("scene");
-const speech = document.getElementById("speech");
-const message = document.getElementById("message");
+const wheel = document.getElementById("wheel");
+const nest = document.getElementById("nest");
+const tool = document.getElementById("tool");
+const dustLayer = document.getElementById("dustLayer");
+const statusText = document.getElementById("status");
+const feedBtn = document.getElementById("feedBtn");
+const cleanBtn = document.getElementById("cleanBtn");
 
-let stats = {
-  hunger: 80,
-  happy: 80,
-  energy: 80,
-  clean: 80
-};
-
+let stats = { hunger: 80, happy: 85, energy: 85, clean: 100 };
+let mode = null;
+let dusts = [];
+let dragging = false;
+let dragMoved = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let lastPointer = { x: 0, y: 0 };
+let clickCount = 0;
+let clickResetTimer = null;
+let awakeSince = Date.now();
 let sleeping = false;
+let sleepTimer = null;
+let autoSleepTimer = null;
 let walkTimer = null;
-let currentX = 40;
-let currentY = 48;
-let direction = 1;
+let autoActivityTimer = null;
+let currentActivity = "idle";
+let activityTimer = null;
+let angerTimer = null;
+let hamsterX = innerWidth * .5;
+let hamsterY = innerHeight * .58;
+let pointerDownAt = 0;
+
+function say(text) {
+  statusText.textContent = text;
+}
 
 function updateStats() {
   for (const key in stats) {
     stats[key] = Math.max(0, Math.min(100, stats[key]));
-    document.getElementById(key).style.width =
-      stats[key] + "%";
+    document.getElementById(key).style.width = stats[key] + "%";
   }
-
-  localStorage.setItem("hamsterStats", JSON.stringify(stats));
 }
 
-function loadStats() {
-  const saved = localStorage.getItem("hamsterStats");
-
-  if (saved) {
-    try {
-      const data = JSON.parse(saved);
-      for (const key in stats) {
-        if (typeof data[key] === "number") {
-          stats[key] = data[key];
-        }
-      }
-    } catch (e) {}
-  }
-
-  updateStats();
+function setHamsterPosition(x, y) {
+  const halfW = hamster.offsetWidth / 2;
+  const halfH = hamster.offsetHeight / 2;
+  hamsterX = Math.max(halfW, Math.min(innerWidth - halfW, x));
+  hamsterY = Math.max(halfH, Math.min(innerHeight - halfH, y));
+  hamster.style.left = hamsterX + "px";
+  hamster.style.top = hamsterY + "px";
 }
 
-function say(text) {
-  speech.textContent = text;
-  message.textContent = text;
-}
-
-function stopWalking() {
+function stopActivity() {
+  clearTimeout(activityTimer);
   clearTimeout(walkTimer);
-  hamster.classList.remove("walking");
+  hamster.classList.remove("walking", "running");
+  wheel.classList.remove("running");
+  currentActivity = "idle";
 }
 
-function walkToRandomPosition() {
-  if (sleeping) return;
-
-  const maxX = 85;
-  const minX = 12;
-
-  // 隨機改變方向，並讓移動距離足夠明顯
-  if (Math.random() < 0.3) {
-    direction *= -1;
-  }
-
-  let distance = 15 + Math.random() * 30;
-  let targetX = currentX + direction * distance;
-
-  if (targetX > maxX) {
-    targetX = maxX;
-    direction = -1;
-  }
-
-  if (targetX < minX) {
-    targetX = minX;
-    direction = 1;
-  }
-
-  let targetY = 42 + Math.random() * 18;
-
-  // 讓倉鼠面向移動方向
-  hamster.style.transform =
-    direction < 0
-      ? "translate(-50%, -50%) scaleX(-1)"
-      : "translate(-50%, -50%) scaleX(1)";
-
-  currentX = targetX;
-  currentY = targetY;
+function walkRandomly() {
+  if (sleeping || dragging || mode || currentActivity !== "idle") return;
 
   hamster.classList.add("walking");
-  hamster.style.left = currentX + "%";
-  hamster.style.top = currentY + "%";
+  currentActivity = "walking";
 
-  // 走完後停止腳步動畫
+  const margin = 100;
+  const targetX = margin + Math.random() * (innerWidth - margin * 2);
+  const targetY = innerHeight * (.43 + Math.random() * .28);
+
+  const dx = targetX - hamsterX;
+  hamster.style.transform =
+    dx < 0 ? "translate(-50%,-50%) scaleX(-1)" :
+             "translate(-50%,-50%) scaleX(1)";
+
+  setHamsterPosition(targetX, targetY);
+
   walkTimer = setTimeout(() => {
     hamster.classList.remove("walking");
+    currentActivity = "idle";
+    scheduleWalk();
+  }, 1500);
+}
 
-    if (!sleeping) {
-      walkTimer = setTimeout(walkToRandomPosition,
-        500 + Math.random() * 1000);
+function scheduleWalk() {
+  clearTimeout(walkTimer);
+  if (!sleeping && !dragging && !mode && currentActivity === "idle") {
+    walkTimer = setTimeout(walkRandomly, 1200 + Math.random() * 1800);
+  }
+}
+
+function startWheel() {
+  stopActivity();
+  sleeping = false;
+  hamster.classList.remove("sleeping", "angry");
+  hamster.classList.add("running");
+  currentActivity = "wheel";
+  wheel.classList.add("running");
+  say("跑跑跑！滾輪好好玩！");
+
+  clearTimeout(activityTimer);
+  activityTimer = setTimeout(() => {
+    if (currentActivity === "wheel") {
+      hamster.classList.remove("running");
+      wheel.classList.remove("running");
+      currentActivity = "idle";
+      stats.energy = Math.max(0, stats.energy - 8);
+      stats.happy = Math.min(100, stats.happy + 5);
+      updateStats();
+      scheduleWalk();
     }
-  }, 1200);
+  }, 9000);
 }
 
-function startWalking() {
-  stopWalking();
-  if (!sleeping) {
-    walkTimer = setTimeout(walkToRandomPosition, 500);
-  }
-}
-
-function feed() {
-  if (sleeping) wakeUp();
-
-  stats.hunger += 18;
-  stats.happy += 5;
-  stats.energy += 3;
-
-  say("好好吃！謝謝你給我食物 🍓");
-  updateStats();
-}
-
-function pet() {
-  if (sleeping) {
-    say("噓……小倉鼠正在睡覺 💤");
-    return;
-  }
-
-  stats.happy += 15;
-  say("啾啾！我最喜歡被摸摸了 💗");
-  updateStats();
-}
-
-function play() {
-  if (sleeping) wakeUp();
-
-  if (stats.energy < 15) {
-    say("我有點累了，想休息一下……");
-    return;
-  }
-
-  stats.happy += 20;
-  stats.energy -= 12;
-  stats.hunger -= 5;
-
-  say("耶！一起玩球球！🎾");
-  updateStats();
-  startWalking();
-}
-
-function cleanCage() {
-  if (sleeping) wakeUp();
-
-  stats.clean += 25;
-  stats.happy += 5;
-
-  say("哇！家裡變乾淨了！🫧");
-  updateStats();
-}
-
-function sleep() {
-  if (sleeping) {
-    wakeUp();
-    return;
-  }
-
+function startSleeping(duration = 120000, automatic = false) {
+  stopActivity();
   sleeping = true;
-  stopWalking();
+  hamster.classList.remove("angry", "running", "walking");
   hamster.classList.add("sleeping");
+  wheel.classList.remove("running");
+  currentActivity = "sleeping";
+  say(automatic ? "玩累了，我回窩裡睡一下……💤" : "晚安！小倉鼠睡著了……💤");
 
-  say("晚安……小倉鼠睡著了 Zzz");
+  clearTimeout(sleepTimer);
+  sleepTimer = setTimeout(() => {
+    wakeUp();
+  }, duration);
 }
 
 function wakeUp() {
+  clearTimeout(sleepTimer);
   sleeping = false;
   hamster.classList.remove("sleeping");
-
-  say("早安！我睡飽了！☀️");
-  startWalking();
+  currentActivity = "idle";
+  awakeSince = Date.now();
+  stats.energy = Math.min(100, stats.energy + 35);
+  updateStats();
+  say("早安！睡飽了，繼續玩！☀️");
+  scheduleWalk();
+  scheduleAutoSleep();
 }
 
-function passiveChange() {
+function scheduleAutoSleep() {
+  clearTimeout(autoSleepTimer);
+  autoSleepTimer = setTimeout(() => {
+    if (!sleeping && !dragging && !mode) {
+      moveToNest();
+    } else if (!sleeping) {
+      scheduleAutoSleep();
+    }
+  }, 10 * 60 * 1000);
+}
+
+function moveToNest() {
+  stopActivity();
+  const rect = nest.getBoundingClientRect();
+  setHamsterPosition(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  hamster.classList.add("walking");
+  currentActivity = "goingNest";
+  say("有點睏了，我要回窩裡睡覺……");
+
+  setTimeout(() => {
+    if (currentActivity === "goingNest") {
+      startSleeping(2 * 60 * 1000, true);
+    }
+  }, 1400);
+}
+
+function wakeOrWait() {
   if (sleeping) {
-    stats.energy += 3;
+    wakeUp();
   } else {
-    stats.hunger -= 2;
-    stats.energy -= 1;
-    stats.clean -= 1;
-    stats.happy -= 1;
+    startSleeping();
+  }
+}
+
+function toggleFeed() {
+  if (mode === "feed") {
+    endMode();
+    return;
+  }
+  endMode();
+  mode = "feed";
+  feedBtn.classList.add("active");
+  feedBtn.textContent = "✖ 退出餵食";
+  tool.textContent = "✋🌻";
+  tool.classList.add("active");
+  say("餵食模式：把葵瓜子移到倉鼠身上，放開滑鼠！");
+}
+
+function toggleClean() {
+  if (mode === "clean") {
+    endMode();
+    return;
+  }
+  endMode();
+  mode = "clean";
+  cleanBtn.classList.add("active");
+  cleanBtn.textContent = "✖ 退出清潔";
+  tool.textContent = "🪶";
+  tool.classList.add("active");
+  say("清潔模式：把雞毛撢子移到灰塵上！");
+}
+
+function endMode() {
+  mode = null;
+  feedBtn.classList.remove("active");
+  cleanBtn.classList.remove("active");
+  feedBtn.textContent = "🌻 餵食";
+  cleanBtn.textContent = "🧹 清潔";
+  tool.classList.remove("active");
+}
+
+function feedHamster() {
+  stats.hunger += 20;
+  stats.happy += 5;
+  say("好吃的葵瓜子！謝謝你！🌻");
+  updateStats();
+  endMode();
+}
+
+function createDust() {
+  const dust = document.createElement("div");
+  dust.className = "dust";
+  dust.textContent = ["✦", "·", "✧", "⋆", "﹒"][Math.floor(Math.random() * 5)];
+
+  const x = 5 + Math.random() * 90;
+  const y = 45 + Math.random() * 48;
+
+  dust.style.left = x + "%";
+  dust.style.top = y + "%";
+  dustLayer.appendChild(dust);
+  dusts.push(dust);
+
+  stats.clean -= 5;
+  updateStats();
+  say("地上出現灰塵了！記得清潔喔！");
+}
+
+function cleanDustAt(x, y) {
+  for (let i = dusts.length - 1; i >= 0; i--) {
+    const rect = dusts[i].getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    if (Math.hypot(cx - x, cy - y) < 48) {
+      dusts[i].remove();
+      dusts.splice(i, 1);
+      stats.clean += 5;
+      updateStats();
+      say("掃乾淨了！✨");
+    }
+  }
+}
+
+function createHeart(x, y, symbol = "💗") {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = symbol;
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+  house.appendChild(heart);
+  setTimeout(() => heart.remove(), 1000);
+}
+
+function hamsterClicked() {
+  if (sleeping || dragging || mode) return;
+
+  clickCount++;
+  clearTimeout(clickResetTimer);
+  clickResetTimer = setTimeout(() => clickCount = 0, 3000);
+
+  if (clickCount > 10) {
+    hamster.classList.add("angry");
+    say("吱吱！不要一直戳我啦！😠");
+    clearTimeout(angerTimer);
+    angerTimer = setTimeout(() => {
+      hamster.classList.remove("angry");
+      clickCount = 0;
+      say("呼……我不生氣了。");
+    }, 4000);
+    return;
   }
 
+  const rect = hamster.getBoundingClientRect();
+  createHeart(rect.left + 60 + Math.random() * 25, rect.top + 15);
+  stats.happy += 2;
   updateStats();
 }
 
-loadStats();
-startWalking();
+hamster.addEventListener("pointerdown", e => {
+  if (mode) return;
 
-// 每隔一段時間更新狀態
-setInterval(passiveChange, 12000);
+  dragging = true;
+  dragMoved = false;
+  pointerDownAt = Date.now();
+
+  const rect = hamster.getBoundingClientRect();
+  dragOffsetX = e.clientX - (rect.left + rect.width / 2);
+  dragOffsetY = e.clientY - (rect.top + rect.height / 2);
+
+  hamster.classList.add("dragging");
+  stopActivity();
+  hamster.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+
+hamster.addEventListener("pointermove", e => {
+  if (!dragging) return;
+
+  if (Math.hypot(e.movementX, e.movementY) > 2) {
+    dragMoved = true;
+  }
+
+  setHamsterPosition(e.clientX - dragOffsetX, e.clientY - dragOffsetY);
+});
+
+hamster.addEventListener("pointerup", e => {
+  if (!dragging) return;
+
+  dragging = false;
+  hamster.classList.remove("dragging");
+
+  if (!dragMoved && Date.now() - pointerDownAt < 350) {
+    hamsterClicked();
+    scheduleWalk();
+    return;
+  }
+
+  const wheelRect = wheel.getBoundingClientRect();
+  const nestRect = nest.getBoundingClientRect();
+
+  if (isInside(hamsterX, hamsterY, wheelRect)) {
+    startWheel();
+  } else if (isInside(hamsterX, hamsterY, nestRect)) {
+    startSleeping();
+  } else {
+    currentActivity = "idle";
+    say("我被你抱到新的地方了！");
+    scheduleWalk();
+  }
+});
+
+function isInside(x, y, rect) {
+  return x > rect.left - 25 && x < rect.right + 25 &&
+         y > rect.top - 25 && y < rect.bottom + 25;
+}
+
+house.addEventListener("pointermove", e => {
+  lastPointer = { x: e.clientX, y: e.clientY };
+
+  if (mode) {
+    tool.style.left = e.clientX + "px";
+    tool.style.top = e.clientY + "px";
+
+    if (mode === "clean") {
+      cleanDustAt(e.clientX, e.clientY);
+    }
+  }
+});
+
+house.addEventListener("pointerup", e => {
+  if (mode === "feed") {
+    const rect = hamster.getBoundingClientRect();
+    const onHamster =
+      e.clientX >= rect.left - 15 &&
+      e.clientX <= rect.right + 15 &&
+      e.clientY >= rect.top - 15 &&
+      e.clientY <= rect.bottom + 15;
+
+    if (onHamster) feedHamster();
+  }
+});
+
+setInterval(() => {
+  if (Math.random() < .85) createDust();
+}, 90000);
+
+setInterval(() => {
+  if (!sleeping) {
+    stats.hunger -= 1;
+    stats.energy -= .5;
+    stats.happy -= .3;
+    updateStats();
+  }
+}, 15000);
+
+setInterval(() => {
+  if (sleeping || dragging || mode || currentActivity !== "idle") return;
+
+  if (Math.random() < .25) {
+    startWheel();
+  }
+}, 18000);
+
+window.addEventListener("resize", () => {
+  setHamsterPosition(
+    Math.min(hamsterX, innerWidth - 80),
+    Math.min(hamsterY, innerHeight - 80)
+  );
+});
+
+setHamsterPosition(innerWidth * .5, innerHeight * .58);
+updateStats();
+scheduleWalk();
+scheduleAutoSleep();
 </script>
 </body>
 </html>
