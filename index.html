@@ -1,0 +1,1166 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小倉鼠的療癒小窩</title>
+
+<style>
+/* =========================
+   1. 全域視覺與色彩
+========================= */
+:root {
+  --cream: #FFF9F0;
+  --wood: #E9CDAA;
+  --wood-dark: #C69B72;
+  --brown: #8D674C;
+  --text: #765840;
+  --pink: #F5B9C7;
+  --green: #A8C99A;
+  --yellow: #F4D68B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, #FFF1DB 0, transparent 30%),
+    radial-gradient(circle at 90% 80%, #FCE5E7 0, transparent 30%),
+    var(--cream);
+  font-family:
+    "Microsoft JhengHei",
+    "Noto Sans TC",
+    sans-serif;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 14px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* =========================
+   2. 標題
+========================= */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 0 0 8px;
+  color: #916C50;
+  letter-spacing: 2px;
+}
+
+.header p {
+  margin: 0;
+  color: #B49A82;
+  font-size: 14px;
+}
+
+/* =========================
+   3. 狀態卡片
+========================= */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.status-card {
+  background: rgba(255,255,255,0.82);
+  border: 1px solid #F1E3D2;
+  border-radius: 20px;
+  padding: 16px 14px;
+  box-shadow: 0 5px 14px rgba(160, 120, 80, 0.06);
+}
+
+.status-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.status-value {
+  font-weight: bold;
+  font-size: 15px;
+  color: #A17A5B;
+}
+
+.progress {
+  width: 100%;
+  height: 9px;
+  background: #F3E8DC;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 70%;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.5s ease;
+}
+
+.fill-hunger {
+  background: linear-gradient(90deg, #F2C879, #E9AD5B);
+}
+
+.fill-mood {
+  background: linear-gradient(90deg, #F5B8C9, #EA91AE);
+}
+
+.fill-energy {
+  background: linear-gradient(90deg, #B9D9A8, #8DBE82);
+}
+
+/* =========================
+   4. 小窩區域
+========================= */
+.home-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFDF8, #F9EBDD);
+  border: 2px solid #EBD4BB;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 30px rgba(166, 123, 83, 0.12),
+    inset 0 0 0 6px rgba(255,255,255,0.35);
+}
+
+.home-decoration {
+  position: absolute;
+  color: #D7B99A;
+  opacity: 0.45;
+  font-size: 28px;
+  pointer-events: none;
+}
+
+.decoration-left {
+  left: 20px;
+  top: 25px;
+}
+
+.decoration-right {
+  right: 20px;
+  top: 40px;
+}
+
+.home-label {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 22px;
+  font-size: 14px;
+  color: #B59A80;
+  letter-spacing: 2px;
+}
+
+.hamster-stage {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hamster {
+  width: min(300px, 76vw);
+  height: auto;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+/* 呼吸動畫 */
+.hamster-body {
+  transform-origin: 150px 215px;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.015); }
+}
+
+/* 眼睛與眨眼 */
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+/* 鼻子與嘴巴 */
+.hamster-mouth {
+  transform-origin: 150px 178px;
+}
+
+.cheek {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+/* 腮幫子鼓起 */
+.hamster.eating .cheek {
+  animation: cheek-puff 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes cheek-puff {
+  from { transform: scale(1); }
+  to { transform: scale(1.22); }
+}
+
+.hamster.eating .hamster-mouth {
+  animation: chew 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes chew {
+  from { transform: scale(0.8) translateY(-1px); }
+  to { transform: scale(1.3) translateY(2px); }
+}
+
+/* 開心笑眼 */
+.hamster.happy .eye {
+  animation: none;
+  opacity: 0;
+}
+
+.hamster.happy .happy-eye {
+  opacity: 1;
+}
+
+.happy-eye {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* 睡覺閉眼 */
+.hamster.sleeping .eye {
+  animation: none;
+  opacity: 0;
+}
+
+.hamster.sleeping .sleep-eye {
+  opacity: 1;
+}
+
+.sleep-eye {
+  opacity: 0;
+}
+
+/* 開心時的小幅搖晃 */
+.hamster.happy .hamster-body {
+  animation: happy-bounce 0.45s ease-in-out 4;
+}
+
+@keyframes happy-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* 睡覺時放鬆 */
+.hamster.sleeping .hamster-body {
+  animation: sleepy 3s ease-in-out infinite;
+}
+
+@keyframes sleepy {
+  0%, 100% { transform: translateY(3px) scale(1); }
+  50% { transform: translateY(6px) scale(1.02); }
+}
+
+/* 滾輪底座 */
+.nest-floor {
+  position: absolute;
+  bottom: 35px;
+  width: 78%;
+  max-width: 470px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(#D8B38B, #C99B6C);
+  box-shadow: 0 8px 0 #B98557;
+}
+
+.nest-floor::after {
+  content: "";
+  position: absolute;
+  inset: 8px 18px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 15px,
+    rgba(255,255,255,0.16) 15px 17px
+  );
+}
+
+/* =========================
+   5. 粒子動畫
+========================= */
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  font-size: 22px;
+  animation: particle-float 1.5s ease-out forwards;
+}
+
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.5) rotate(0);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(-50% + var(--x)), -110px)
+      scale(1.1)
+      rotate(var(--r));
+  }
+}
+
+/* =========================
+   6. 狀態文字與按鈕
+========================= */
+.message {
+  text-align: center;
+  min-height: 28px;
+  margin: 0 12px 20px;
+  color: #A9896D;
+  font-size: 14px;
+  transition: opacity 0.3s;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.action-button {
+  min-height: 92px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1px solid #F0E0CE;
+  box-shadow: 0 5px 0 #E8D3BD;
+  color: #8D6B50;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.action-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #E8D3BD;
+}
+
+.action-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #E8D3BD;
+}
+
+.action-button .icon {
+  font-size: 28px;
+}
+
+.action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 0 5px;
+  color: #B29A82;
+  font-size: 12px;
+}
+
+.counter {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.reset-button {
+  background: transparent;
+  color: #B69A80;
+  border: 1px solid #E6D2BD;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.reset-button:hover {
+  background: #FFF0E1;
+}
+
+/* =========================
+   7. RWD 手機版
+========================= */
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px;
+    align-items: flex-start;
+  }
+
+  .status-grid {
+    gap: 8px;
+  }
+
+  .status-card {
+    padding: 12px 9px;
+    border-radius: 16px;
+  }
+
+  .status-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .status-value {
+    font-size: 13px;
+  }
+
+  .hamster-stage {
+    height: 300px;
+  }
+
+  .action-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .action-button {
+    min-height: 82px;
+  }
+
+  .footer {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="header">
+    <h1>🐹 小倉鼠的療癒小窩</h1>
+    <p>今天也一起慢慢生活吧。</p>
+  </header>
+
+  <!-- 三個狀態數值 -->
+  <section class="status-grid">
+    <div class="status-card">
+      <div class="status-top">
+        <span>🌻 飽足度</span>
+        <span class="status-value" id="hungerValue">70</span>
+      </div>
+      <div class="progress">
+        <div class="progress-fill fill-hunger" id="hungerBar"></div>
+      </div>
+    </div>
+
+    <div class="status-card">
+      <div class="status-top">
+        <span>💗 心情值</span>
+        <span class="status-value" id="moodValue">70</span>
+      </div>
+      <div class="progress">
+        <div class="progress-fill fill-mood" id="moodBar"></div>
+      </div>
+    </div>
+
+    <div class="status-card">
+      <div class="status-top">
+        <span>🍃 活力值</span>
+        <span class="status-value" id="energyValue">70</span>
+      </div>
+      <div class="progress">
+        <div class="progress-fill fill-energy" id="energyBar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 中央小窩 -->
+  <section class="home-card">
+    <span class="home-decoration decoration-left">✿</span>
+    <span class="home-decoration decoration-right">❀</span>
+
+    <div class="home-label">HAMSTER'S LITTLE HOME</div>
+
+    <div class="hamster-stage">
+      <div class="nest-floor"></div>
+
+      <div class="particle-layer" id="particleLayer"></div>
+
+      <!-- 純 SVG 倉鼠，不使用外部圖片 -->
+      <svg
+        id="hamster"
+        class="hamster idle"
+        viewBox="0 0 300 300"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="可愛的小倉鼠"
+      >
+        <g class="hamster-body">
+
+          <!-- 耳朵 -->
+          <circle cx="91" cy="82" r="36" fill="#C78F65"/>
+          <circle cx="91" cy="82" r="24" fill="#F3B6B0"/>
+
+          <circle cx="209" cy="82" r="36" fill="#C78F65"/>
+          <circle cx="209" cy="82" r="24" fill="#F3B6B0"/>
+
+          <!-- 身體 -->
+          <ellipse
+            cx="150" cy="173"
+            rx="106" ry="112"
+            fill="#D9A777"
+          />
+
+          <!-- 頭頂奶油色毛 -->
+          <ellipse
+            cx="150" cy="128"
+            rx="87" ry="79"
+            fill="#FFF0D9"
+          />
+
+          <!-- 臉頰 -->
+          <ellipse
+            class="cheek"
+            cx="102" cy="174"
+            rx="42" ry="34"
+            fill="#F7D9C5"
+          />
+
+          <ellipse
+            class="cheek"
+            cx="198" cy="174"
+            rx="42" ry="34"
+            fill="#F7D9C5"
+          />
+
+          <!-- 腮紅 -->
+          <ellipse cx="89" cy="174" rx="15" ry="9" fill="#F4B5B5" opacity="0.65"/>
+          <ellipse cx="211" cy="174" rx="15" ry="9" fill="#F4B5B5" opacity="0.65"/>
+
+          <!-- 眼睛 -->
+          <g class="eye">
+            <ellipse cx="119" cy="137" rx="9" ry="12" fill="#49342B"/>
+            <circle cx="122" cy="133" r="3.5" fill="#FFFFFF"/>
+          </g>
+
+          <g class="eye">
+            <ellipse cx="181" cy="137" rx="9" ry="12" fill="#49342B"/>
+            <circle cx="184" cy="133" r="3.5" fill="#FFFFFF"/>
+          </g>
+
+          <!-- 開心笑眼 -->
+          <g class="happy-eye"
+             fill="none"
+             stroke="#49342B"
+             stroke-width="5"
+             stroke-linecap="round">
+            <path d="M107 140 Q119 125 131 140"/>
+            <path d="M169 140 Q181 125 193 140"/>
+          </g>
+
+          <!-- 睡覺眼睛 -->
+          <g class="sleep-eye"
+             fill="none"
+             stroke="#49342B"
+             stroke-width="4"
+             stroke-linecap="round">
+            <path d="M108 140 Q119 146 130 140"/>
+            <path d="M170 140 Q181 146 192 140"/>
+          </g>
+
+          <!-- 鼻子 -->
+          <path
+            d="M142 163 Q150 155 158 163
+               Q156 173 150 173
+               Q144 173 142 163Z"
+            fill="#E98FA3"
+            stroke="#D47B91"
+            stroke-width="1.5"
+          />
+
+          <!-- 嘴巴 -->
+          <g class="hamster-mouth"
+             fill="none"
+             stroke="#805849"
+             stroke-width="3"
+             stroke-linecap="round">
+            <path d="M150 173 L150 181"/>
+            <path d="M150 181 Q141 189 135 181"/>
+            <path d="M150 181 Q159 189 165 181"/>
+          </g>
+
+          <!-- 鬍鬚 -->
+          <g
+            stroke="#B99A83"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity="0.8"
+          >
+            <path d="M103 169 L66 160"/>
+            <path d="M103 179 L61 179"/>
+            <path d="M105 188 L70 198"/>
+
+            <path d="M197 169 L234 160"/>
+            <path d="M197 179 L239 179"/>
+            <path d="M195 188 L230 198"/>
+          </g>
+
+          <!-- 小手 -->
+          <ellipse cx="118" cy="250" rx="25" ry="19" fill="#FFF0D9"/>
+          <ellipse cx="182" cy="250" rx="25" ry="19" fill="#FFF0D9"/>
+
+          <!-- 小爪子 -->
+          <g
+            stroke="#D6A47F"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M108 249 L108 258"/>
+            <path d="M118 250 L118 259"/>
+            <path d="M128 249 L128 258"/>
+
+            <path d="M172 249 L172 258"/>
+            <path d="M182 250 L182 259"/>
+            <path d="M192 249 L192 258"/>
+          </g>
+
+          <!-- 小腳 -->
+          <ellipse cx="102" cy="270" rx="27" ry="12" fill="#E8B58D"/>
+          <ellipse cx="198" cy="270" rx="27" ry="12" fill="#E8B58D"/>
+
+        </g>
+      </svg>
+    </div>
+
+    <p class="message" id="message">
+      小倉鼠正在舒服地呼吸 ♡
+    </p>
+  </section>
+
+  <!-- 四種互動 -->
+  <section class="action-grid">
+    <button class="action-button" id="feedBtn">
+      <span class="icon">🌻</span>
+      餵食葵花籽
+    </button>
+
+    <button class="action-button" id="petBtn">
+      <span class="icon">🤍</span>
+      輕輕撫摸
+    </button>
+
+    <button class="action-button" id="wheelBtn">
+      <span class="icon">🎡</span>
+      跑滾輪運動
+    </button>
+
+    <button class="action-button" id="sleepBtn">
+      <span class="icon">🌙</span>
+      讓牠睡覺
+    </button>
+  </section>
+
+  <!-- 累計紀錄與重置 -->
+  <footer class="footer">
+    <div class="counter">
+      <span>🌻 餵食 <b id="feedCount">0</b> 次</span>
+      <span>🤍 撫摸 <b id="petCount">0</b> 次</span>
+    </div>
+
+    <button class="reset-button" id="resetBtn">
+      重置狀態
+    </button>
+  </footer>
+
+</div>
+
+<script>
+/* =========================
+   1. 遊戲資料與 localStorage
+========================= */
+
+const STORAGE_KEY = "littleHamsterMVP";
+
+const defaultState = {
+  hunger: 70,
+  mood: 70,
+  energy: 70,
+  feedCount: 0,
+  petCount: 0
+};
+
+// 讀取上次保存的狀態
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+      return {
+        ...defaultState,
+        ...JSON.parse(saved)
+      };
+    }
+  } catch (error) {
+    console.warn("讀取儲存資料失敗：", error);
+  }
+
+  return { ...defaultState };
+}
+
+let state = loadState();
+
+// 數值限制在 0～100
+function clamp(value) {
+  return Math.max(0, Math.min(100, value));
+}
+
+// 儲存遊戲狀態
+function saveState() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(state)
+    );
+  } catch (error) {
+    console.warn("儲存資料失敗：", error);
+  }
+}
+
+/* =========================
+   2. DOM 元素
+========================= */
+
+const hamster = document.getElementById("hamster");
+const message = document.getElementById("message");
+const particleLayer = document.getElementById("particleLayer");
+
+const buttons = {
+  feed: document.getElementById("feedBtn"),
+  pet: document.getElementById("petBtn"),
+  wheel: document.getElementById("wheelBtn"),
+  sleep: document.getElementById("sleepBtn")
+};
+
+/* =========================
+   3. 更新狀態介面
+========================= */
+
+function updateUI() {
+  const stats = ["hunger", "mood", "energy"];
+
+  stats.forEach(key => {
+    const value = state[key];
+
+    document.getElementById(key + "Value").textContent = value;
+    document.getElementById(key + "Bar").style.width = value + "%";
+  });
+
+  document.getElementById("feedCount").textContent = state.feedCount;
+  document.getElementById("petCount").textContent = state.petCount;
+
+  // 活力不足時暫時不能跑滾輪
+  buttons.wheel.disabled = state.energy < 10;
+
+  saveState();
+}
+
+/* =========================
+   4. 倉鼠動畫狀態切換
+========================= */
+
+let actionTimer = null;
+
+function setHamsterState(newState, duration = 1800) {
+  hamster.classList.remove(
+    "idle",
+    "eating",
+    "happy",
+    "sleeping"
+  );
+
+  hamster.classList.add(newState);
+
+  clearTimeout(actionTimer);
+
+  // 短暫動作結束後回到待機
+  if (newState !== "sleeping") {
+    actionTimer = setTimeout(() => {
+      hamster.classList.remove(newState);
+      hamster.classList.add("idle");
+    }, duration);
+  }
+}
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+/* =========================
+   5. 粒子效果
+========================= */
+
+// 在小窩中產生愛心或食物碎屑
+function createParticles(type, amount = 6) {
+  const symbols = {
+    heart: ["💗", "💕", "♡"],
+    seed: ["✦", "✧", "🌻"],
+    sleep: ["Z", "z", "Z"]
+  };
+
+  for (let i = 0; i < amount; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    const choices = symbols[type] || ["♡"];
+    particle.textContent =
+      choices[Math.floor(Math.random() * choices.length)];
+
+    // 每顆粒子有不同方向與旋轉角度
+    particle.style.setProperty(
+      "--x",
+      (Math.random() * 150 - 75) + "px"
+    );
+
+    particle.style.setProperty(
+      "--r",
+      (Math.random() * 50 - 25) + "deg"
+    );
+
+    particle.style.left =
+      (50 + Math.random() * 30 - 15) + "%";
+
+    particle.style.top =
+      (45 + Math.random() * 20) + "%";
+
+    particleLayer.appendChild(particle);
+
+    // 動畫結束後移除，避免 DOM 不斷累積
+    setTimeout(() => particle.remove(), 1600);
+  }
+}
+
+/* =========================
+   6. Web Audio API 音效
+========================= */
+
+let audioContext = null;
+
+// 第一次互動時建立並解鎖音訊
+function unlockAudio() {
+  if (!audioContext) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      return null;
+    }
+
+    audioContext = new AudioContextClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
+}
+
+// 合成短促清脆的啃瓜子聲
+function playCrunch(timeOffset = 0) {
+  const ctx = unlockAudio();
+  if (!ctx) return;
+
+  const start = ctx.currentTime + timeOffset;
+
+  // 使用白噪音搭配高通濾波，模擬清脆咔滋聲
+  const bufferSize = Math.floor(ctx.sampleRate * 0.09);
+  const buffer = ctx.createBuffer(
+    1,
+    bufferSize,
+    ctx.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = 1800 + Math.random() * 1200;
+
+  const gain = ctx.createGain();
+
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.16, start + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.08);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+
+  noise.start(start);
+  noise.stop(start + 0.09);
+
+  // 加一點短促的低頻，讓聲音更像咀嚼
+  const oscillator = ctx.createOscillator();
+  const toneGain = ctx.createGain();
+
+  oscillator.type = "triangle";
+  oscillator.frequency.value = 180 + Math.random() * 80;
+
+  toneGain.gain.setValueAtTime(0.0001, start);
+  toneGain.gain.exponentialRampToValueAtTime(0.045, start + 0.01);
+  toneGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.07);
+
+  oscillator.connect(toneGain);
+  toneGain.connect(ctx.destination);
+
+  oscillator.start(start);
+  oscillator.stop(start + 0.08);
+}
+
+// 連續播放 4 聲咔滋
+function playEatingSound() {
+  for (let i = 0; i < 4; i++) {
+    playCrunch(i * 0.19);
+  }
+}
+
+// 柔和的撫摸提示音
+function playHappySound() {
+  const ctx = unlockAudio();
+  if (!ctx) return;
+
+  const notes = [523.25, 659.25, 783.99];
+
+  notes.forEach((frequency, index) => {
+    const start = ctx.currentTime + index * 0.13;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + 0.36);
+  });
+}
+
+// 滾輪的輕快節奏點擊聲
+function playWheelSound() {
+  const ctx = unlockAudio();
+  if (!ctx) return;
+
+  for (let i = 0; i < 6; i++) {
+    const start = ctx.currentTime + i * 0.11;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 750 + Math.random() * 250;
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.055, start + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.045);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + 0.05);
+  }
+}
+
+/* =========================
+   7. 互動功能
+========================= */
+
+// 餵食葵花籽
+buttons.feed.addEventListener("click", () => {
+  unlockAudio();
+
+  state.hunger = clamp(state.hunger + 18);
+  state.mood = clamp(state.mood + 5);
+  state.energy = clamp(state.energy - 3);
+  state.feedCount++;
+
+  setHamsterState("eating", 1800);
+  showMessage("咔滋、咔滋！小倉鼠吃得好開心 🌻");
+
+  createParticles("seed", 8);
+  playEatingSound();
+
+  updateUI();
+});
+
+// 輕輕撫摸
+buttons.pet.addEventListener("click", () => {
+  unlockAudio();
+
+  state.mood = clamp(state.mood + 15);
+  state.energy = clamp(state.energy + 2);
+  state.petCount++;
+
+  setHamsterState("happy", 2200);
+  showMessage("小倉鼠舒服地瞇起眼睛，感受到你的溫柔 ♡");
+
+  createParticles("heart", 7);
+  playHappySound();
+
+  updateUI();
+});
+
+// 跑滾輪
+buttons.wheel.addEventListener("click", () => {
+  unlockAudio();
+
+  if (state.energy < 10) {
+    showMessage("小倉鼠有點累了，先休息一下吧 🌙");
+    return;
+  }
+
+  state.mood = clamp(state.mood + 12);
+  state.energy = clamp(state.energy - 15);
+  state.hunger = clamp(state.hunger - 5);
+
+  setHamsterState("happy", 1800);
+  showMessage("跑跑滾輪真有趣！小倉鼠充滿活力 🎡");
+
+  createParticles("heart", 3);
+  playWheelSound();
+
+  updateUI();
+});
+
+// 讓倉鼠睡覺
+buttons.sleep.addEventListener("click", () => {
+  unlockAudio();
+
+  state.energy = clamp(state.energy + 25);
+  state.mood = clamp(state.mood + 5);
+
+  setHamsterState("sleeping");
+  showMessage("噓……小倉鼠正在甜甜地睡覺 Zzz");
+
+  createParticles("sleep", 4);
+
+  updateUI();
+});
+
+// 睡覺按鈕再次點擊可喚醒
+hamster.addEventListener("click", () => {
+  if (hamster.classList.contains("sleeping")) {
+    setHamsterState("idle");
+    showMessage("小倉鼠醒來了，伸了一個懶腰 ♡");
+  }
+});
+
+/* =========================
+   8. 重置遊戲
+========================= */
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  const confirmed = confirm("要讓小倉鼠重新開始今天的生活嗎？");
+
+  if (!confirmed) return;
+
+  state = { ...defaultState };
+
+  setHamsterState("idle");
+  showMessage("小倉鼠回到最初的狀態，準備新的療癒日常 ♡");
+
+  particleLayer.innerHTML = "";
+
+  updateUI();
+});
+
+/* =========================
+   9. 初始化
+========================= */
+
+updateUI();
+setHamsterState("idle");
+
+</script>
+</body>
+</html>
