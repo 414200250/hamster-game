@@ -4,1624 +4,608 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小倉鼠的療癒小窩 🐹</title>
-
+<title>我的療癒倉鼠</title>
 <style>
-/* =====================================
-   1. 全域設定
-===================================== */
-
-:root {
-  --cream: #FFF9F0;
-  --wood: #E9CDAA;
-  --brown: #987052;
-  --text: #85664D;
-  --pink: #F5B9C7;
-  --green: #A8C99A;
-  --yellow: #F4D68B;
-}
-
 * {
   box-sizing: border-box;
 }
 
-html,
 body {
-  width: 100%;
-  height: 100%;
   margin: 0;
+  min-height: 100vh;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: linear-gradient(135deg, #fff0df, #fce5ed);
+  color: #795b50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.game {
+  width: min(900px, 100%);
+  background: #fffaf4;
+  border: 5px solid #fff;
+  border-radius: 28px;
+  box-shadow: 0 12px 35px #a8786330;
+  padding: 24px;
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 8px;
+  color: #bd866d;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b69a8b;
+  margin-bottom: 20px;
+}
+
+.scene {
+  height: 360px;
+  position: relative;
   overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(#fff1d9 0%, #fce8ce 75%, #e8c9a3 75%);
+  border: 3px solid #f5dfc8;
 }
 
-body {
-  font-family:
-    "Microsoft JhengHei",
-    "Noto Sans TC",
-    sans-serif;
-
-  background: var(--cream);
-  color: var(--text);
+.window {
+  position: absolute;
+  width: 100px;
+  height: 110px;
+  top: 25px;
+  right: 35px;
+  border: 8px solid #fffaf4;
+  border-radius: 15px;
+  background: #c8e7ed;
+  box-shadow: inset 0 0 0 3px #e5c6a8;
 }
 
-/* =====================================
-   2. 全畫面小窩
-===================================== */
-
-.app {
-  width: 100%;
-  height: 100%;
+.sun {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ffe08a;
+  top: 18px;
+  right: 15px;
 }
 
-.home {
-  position: fixed;
-  inset: 0;
-
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      #FFFDF8 0%,
-      #F9EBDD 65%,
-      #F2DFC9 100%
-    );
+.plant {
+  position: absolute;
+  bottom: 75px;
+  left: 25px;
+  font-size: 55px;
 }
 
-/* 地板 */
+.food {
+  position: absolute;
+  bottom: 70px;
+  right: 35px;
+  font-size: 35px;
+}
+
 .floor {
   position: absolute;
-  left: -10%;
-  bottom: -60px;
-
-  width: 120%;
-  height: 210px;
-
-  border-radius: 50% 50% 0 0;
-
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 65px,
-      rgba(183, 139, 97, 0.08) 65px 68px
-    ),
-    linear-gradient(
-      #E8CBA8,
-      #DDB991
-    );
-}
-
-/* 地板上的柔和裝飾 */
-.floor::before {
-  content: "";
-  position: absolute;
-
-  top: 25px;
-  left: 10%;
-
-  width: 80%;
-  height: 2px;
-
-  background: rgba(255,255,255,0.3);
-}
-
-/* 小窩裝飾 */
-.decor {
-  position: absolute;
-  color: #D5B393;
-  opacity: 0.45;
-  pointer-events: none;
-  user-select: none;
-}
-
-.decor-1 {
-  top: 25%;
-  left: 8%;
-  font-size: 38px;
-}
-
-.decor-2 {
-  top: 35%;
-  right: 10%;
-  font-size: 32px;
-}
-
-.decor-3 {
-  bottom: 22%;
-  left: 17%;
-  font-size: 24px;
-}
-
-.decor-4 {
-  bottom: 18%;
-  right: 15%;
-  font-size: 34px;
-}
-
-/* =====================================
-   3. 倉鼠舞台
-===================================== */
-
-.hamster-stage {
-  position: absolute;
-  inset: 0;
-
+  bottom: 0;
   width: 100%;
-  height: 100%;
-
-  overflow: hidden;
+  height: 25%;
+  background: repeating-linear-gradient(
+    90deg,
+    #e8c49b 0px,
+    #e8c49b 35px,
+    #dfb88c 36px,
+    #dfb88c 38px
+  );
 }
 
-/* 倉鼠本體 */
 .hamster {
   position: absolute;
-
-  width: clamp(135px, 22vw, 245px);
-  height: auto;
-
-  left: 50%;
-  top: 55%;
-
-  transform: translate(-50%, -50%) scaleX(1);
-  transform-origin: center;
-
-  transition:
-    left 2.2s ease-in-out,
-    top 2.2s ease-in-out,
-    transform 0.35s ease;
-
-  cursor: pointer;
-  user-select: none;
-
-  z-index: 5;
+  width: 150px;
+  height: 150px;
+  left: 40%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  transition: left 1.2s ease-in-out, top 1.2s ease-in-out;
 }
 
-/* 呼吸 */
+.hamster svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 .hamster-body {
-  transform-origin: 150px 215px;
-  animation: breathe 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-@keyframes breathe {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-
-  50% {
-    transform: translateY(-4px) scale(1.015);
-  }
-}
-
-/* 走路 */
 .hamster.walking .hamster-body {
-  animation: walking 0.35s ease-in-out infinite alternate;
+  animation: bodyBounce 0.32s infinite alternate ease-in-out;
 }
 
-@keyframes walking {
-  from {
-    transform: translateY(-2px) rotate(-2deg);
-  }
-
-  to {
-    transform: translateY(4px) rotate(2deg);
-  }
+.foot-left, .foot-right {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-/* 開心 */
-.hamster.happy .hamster-body {
-  animation: happyBounce 0.45s ease-in-out 4;
+.hamster.walking .foot-left {
+  animation: footLeft 0.32s infinite alternate ease-in-out;
 }
 
-@keyframes happyBounce {
-  0%, 100% {
-    transform: translateY(0) rotate(0);
-  }
-
-  50% {
-    transform: translateY(-8px) rotate(2deg);
-  }
+.hamster.walking .foot-right {
+  animation: footRight 0.32s infinite alternate ease-in-out;
 }
 
-/* 睡覺 */
+.hamster.walking .hand-left {
+  animation: footRight 0.32s infinite alternate ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hamster.walking .hand-right {
+  animation: footLeft 0.32s infinite alternate ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes bodyBounce {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes footLeft {
+  from { transform: rotate(-25deg) translateY(-2px); }
+  to { transform: rotate(25deg) translateY(2px); }
+}
+
+@keyframes footRight {
+  from { transform: rotate(25deg) translateY(2px); }
+  to { transform: rotate(-25deg) translateY(-2px); }
+}
+
 .hamster.sleeping .hamster-body {
-  animation: sleeping 3s ease-in-out infinite;
+  animation: sleeping 1.5s infinite alternate;
 }
 
 @keyframes sleeping {
-  0%, 100% {
-    transform: translateY(3px) scale(1);
-  }
-
-  50% {
-    transform: translateY(7px) scale(1.02);
-  }
+  from { transform: scale(1); }
+  to { transform: scale(0.96); }
 }
 
-/* 眼睛眨眼 */
-.eye {
-  transform-box: fill-box;
-  transform-origin: center;
-
-  animation: blink 4.5s infinite;
-}
-
-@keyframes blink {
-  0%, 94%, 100% {
-    transform: scaleY(1);
-  }
-
-  96% {
-    transform: scaleY(0.08);
-  }
-}
-
-/* 腮幫子 */
-.cheek {
-  transform-box: fill-box;
-  transform-origin: center;
-
-  transition: transform 0.3s;
-}
-
-.hamster.eating .cheek {
-  animation: puff 0.3s ease-in-out infinite alternate;
-}
-
-@keyframes puff {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.22);
-  }
-}
-
-/* 咀嚼 */
-.hamster-mouth {
-  transform-origin: 150px 178px;
-}
-
-.hamster.eating .hamster-mouth {
-  animation: chew 0.15s ease-in-out infinite alternate;
-}
-
-@keyframes chew {
-  from {
-    transform: scale(0.8);
-  }
-
-  to {
-    transform: scale(1.3) translateY(2px);
-  }
-}
-
-/* 笑眼 */
-.happy-eye {
-  opacity: 0;
-}
-
-.hamster.happy .eye {
-  animation: none;
-  opacity: 0;
-}
-
-.hamster.happy .happy-eye {
-  opacity: 1;
-}
-
-/* 睡覺眼睛 */
-.sleep-eye {
-  opacity: 0;
-}
-
-.hamster.sleeping .eye {
-  animation: none;
-  opacity: 0;
-}
-
-.hamster.sleeping .sleep-eye {
-  opacity: 1;
-}
-
-/* =====================================
-   4. 粒子
-===================================== */
-
-.particle-layer {
+.hamster.sleeping::after {
+  content: "Z z z";
   position: absolute;
-  inset: 0;
-
-  overflow: hidden;
-  pointer-events: none;
-
-  z-index: 10;
-}
-
-.particle {
-  position: absolute;
-
+  top: 0;
+  right: 5px;
   font-size: 23px;
-
-  animation: particleFloat 1.6s ease-out forwards;
+  color: #a58cbd;
+  animation: float 1.5s infinite alternate;
 }
 
-@keyframes particleFloat {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 10px) scale(0.5);
-  }
-
-  20% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform:
-      translate(
-        calc(-50% + var(--x)),
-        -130px
-      )
-      scale(1.1)
-      rotate(var(--r));
-  }
+@keyframes float {
+  from { transform: translateY(5px); opacity: .5; }
+  to { transform: translateY(-10px); opacity: 1; }
 }
 
-/* =====================================
-   5. 介面標題
-===================================== */
-
-.header {
-  position: fixed;
-
-  z-index: 20;
-
-  top: 20px;
+.speech {
+  position: absolute;
+  top: 15px;
   left: 50%;
-
   transform: translateX(-50%);
-
-  width: 100%;
-
-  text-align: center;
-  pointer-events: none;
-}
-
-.header h1 {
-  margin: 0 0 7px;
-
-  font-size: clamp(21px, 3vw, 32px);
-  color: #987052;
-
-  letter-spacing: 2px;
-}
-
-.header p {
-  margin: 0;
-
-  font-size: 13px;
-  color: #B59A80;
-}
-
-/* =====================================
-   6. 狀態卡片
-===================================== */
-
-.status-grid {
-  position: fixed;
-
-  z-index: 20;
-
-  top: 95px;
-  left: 20px;
-
-  width: min(430px, calc(100% - 40px));
-
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.status-card {
-  padding: 13px;
-
-  background: rgba(255,255,255,0.82);
-
-  border: 1px solid #F1E3D2;
-  border-radius: 18px;
-
-  backdrop-filter: blur(10px);
-
-  box-shadow:
-    0 5px 15px rgba(160,120,80,0.07);
-}
-
-.status-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  gap: 5px;
-
-  margin-bottom: 9px;
-
-  font-size: 12px;
-}
-
-.status-value {
+  background: white;
+  padding: 9px 18px;
+  border-radius: 20px;
+  box-shadow: 0 3px 8px #00000012;
   font-size: 14px;
-  font-weight: bold;
-  color: #A17A5B;
+  z-index: 5;
+  white-space: nowrap;
 }
 
-.progress {
-  height: 8px;
-  width: 100%;
-
-  background: #F3E8DC;
-
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  width: 70%;
-  height: 100%;
-
-  border-radius: inherit;
-
-  transition: width 0.5s ease;
-}
-
-.fill-hunger {
-  background: linear-gradient(90deg, #F2C879, #E9AD5B);
-}
-
-.fill-mood {
-  background: linear-gradient(90deg, #F5B8C9, #EA91AE);
-}
-
-.fill-energy {
-  background: linear-gradient(90deg, #B9D9A8, #8DBE82);
-}
-
-/* =====================================
-   7. 互動按鈕
-===================================== */
-
-.action-grid {
-  position: fixed;
-
-  z-index: 20;
-
-  bottom: 22px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  width: min(620px, calc(100% - 30px));
-
+.stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
+  margin: 20px 0;
 }
 
-.action-button {
-  min-height: 78px;
-
-  border: 1px solid #F0E0CE;
-  border-radius: 22px;
-
-  background: rgba(255,255,255,0.9);
-
-  box-shadow: 0 5px 0 #E8D3BD;
-
-  color: #8D6B50;
-
-  font-size: 14px;
-  font-weight: bold;
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 6px;
-
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
-
-  backdrop-filter: blur(8px);
+.stat {
+  background: #fff0e5;
+  padding: 12px;
+  border-radius: 15px;
+  text-align: center;
 }
 
-.action-button:hover {
+.stat-name {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.bar {
+  height: 10px;
+  background: #ead9cf;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 70%;
+  background: #e9a77f;
+  border-radius: 10px;
+  transition: width .3s;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 15px;
+  background: #f4d7c5;
+  color: #795b50;
+  padding: 13px 5px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #edc2a8;
   transform: translateY(-3px);
-  box-shadow: 0 8px 0 #E8D3BD;
 }
 
-.action-button:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #E8D3BD;
+button:active {
+  transform: scale(.96);
 }
-
-.action-button .icon {
-  font-size: 25px;
-}
-
-.action-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* =====================================
-   8. 訊息與紀錄
-===================================== */
 
 .message {
-  position: fixed;
-
-  z-index: 20;
-
-  bottom: 120px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  width: 90%;
-
   text-align: center;
-
+  min-height: 25px;
+  margin-top: 17px;
+  color: #b58b77;
   font-size: 14px;
-  color: #A9896D;
-
-  pointer-events: none;
 }
-
-.footer {
-  position: fixed;
-
-  z-index: 20;
-
-  top: 20px;
-  right: 20px;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  font-size: 12px;
-  color: #B29A82;
-}
-
-.counter {
-  display: flex;
-  gap: 12px;
-
-  padding: 10px 14px;
-
-  border-radius: 15px;
-
-  background: rgba(255,255,255,0.75);
-  backdrop-filter: blur(8px);
-}
-
-.reset-button {
-  background: rgba(255,255,255,0.8);
-
-  color: #B69A80;
-
-  border: 1px solid #E6D2BD;
-  border-radius: 12px;
-
-  padding: 9px 12px;
-
-  font-size: 12px;
-}
-
-.reset-button:hover {
-  background: #FFF0E1;
-}
-
-/* =====================================
-   9. 手機版 RWD
-===================================== */
 
 @media (max-width: 600px) {
-  .header {
-    top: 16px;
-  }
-
-  .header h1 {
-    font-size: 21px;
-  }
-
-  .status-grid {
-    top: 82px;
-    left: 10px;
-
-    width: calc(100% - 20px);
-    gap: 7px;
-  }
-
-  .status-card {
-    padding: 10px 7px;
-    border-radius: 15px;
-  }
-
-  .status-top {
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 4px;
-    font-size: 11px;
-  }
-
-  .status-value {
-    font-size: 13px;
-  }
-
-  .footer {
-    top: auto;
-    bottom: 205px;
-
-    left: 10px;
-    right: 10px;
-
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .counter {
-    padding: 8px 10px;
-  }
-
-  .action-grid {
-    bottom: 12px;
-
-    width: calc(100% - 24px);
-
+  .stats {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
   }
 
-  .action-button {
-    min-height: 65px;
-    border-radius: 17px;
-    font-size: 13px;
+  .buttons {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .action-button .icon {
-    font-size: 22px;
-  }
-
-  .message {
-    bottom: 165px;
-    font-size: 12px;
-  }
-
-  .hamster {
-    width: 155px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hamster,
-  .hamster-body,
-  .particle {
-    animation-duration: 0.01ms !important;
+  .scene {
+    height: 300px;
   }
 }
 </style>
 </head>
 
 <body>
+<div class="game">
 
-<div class="app">
+  <h1>🐹 我的療癒倉鼠</h1>
+  <div class="subtitle">每天陪小倉鼠度過快樂時光 ♡</div>
 
-  <!-- 全畫面小窩 -->
-  <main class="home">
+  <div class="scene" id="scene">
+    <div class="window">
+      <div class="sun"></div>
+    </div>
 
+    <div class="plant">🪴</div>
+    <div class="food">🥕</div>
     <div class="floor"></div>
 
-    <span class="decor decor-1">✿</span>
-    <span class="decor decor-2">❀</span>
-    <span class="decor decor-3">♡</span>
-    <span class="decor decor-4">✧</span>
+    <div class="speech" id="speech">你好！今天也要一起玩！</div>
 
-    <!-- 倉鼠活動舞台 -->
-    <div class="hamster-stage" id="stage">
-
-      <div class="particle-layer" id="particleLayer"></div>
-
-      <!-- 純 SVG 倉鼠 -->
-      <svg
-        id="hamster"
-        class="hamster idle"
-        viewBox="0 0 300 300"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-label="可愛的小倉鼠，點擊可以叫醒牠"
-      >
-
+    <div class="hamster" id="hamster">
+      <svg viewBox="0 0 150 150">
         <g class="hamster-body">
 
-          <!-- 耳朵 -->
-          <circle cx="91" cy="82" r="36" fill="#C78F65"/>
-          <circle cx="91" cy="82" r="24" fill="#F3B6B0"/>
-
-          <circle cx="209" cy="82" r="36" fill="#C78F65"/>
-          <circle cx="209" cy="82" r="24" fill="#F3B6B0"/>
-
           <!-- 身體 -->
-          <ellipse
-            cx="150"
-            cy="173"
-            rx="106"
-            ry="112"
-            fill="#D9A777"
-          />
+          <ellipse cx="75" cy="95" rx="48" ry="39"
+            fill="#d9a477"/>
 
-          <!-- 臉部奶油色毛 -->
-          <ellipse
-            cx="150"
-            cy="128"
-            rx="87"
-            ry="79"
-            fill="#FFF0D9"
-          />
+          <ellipse cx="75" cy="100" rx="35" ry="28"
+            fill="#fff0d9"/>
 
-          <!-- 腮幫子 -->
-          <ellipse
-            class="cheek"
-            cx="102"
-            cy="174"
-            rx="42"
-            ry="34"
-            fill="#F7D9C5"
-          />
+          <!-- 耳朵 -->
+          <circle cx="42" cy="42" r="19" fill="#d9a477"/>
+          <circle cx="42" cy="42" r="10" fill="#f4b6ae"/>
 
-          <ellipse
-            class="cheek"
-            cx="198"
-            cy="174"
-            rx="42"
-            ry="34"
-            fill="#F7D9C5"
-          />
+          <circle cx="108" cy="42" r="19" fill="#d9a477"/>
+          <circle cx="108" cy="42" r="10" fill="#f4b6ae"/>
 
-          <!-- 腮紅 -->
-          <ellipse
-            cx="89"
-            cy="174"
-            rx="15"
-            ry="9"
-            fill="#F4B5B5"
-            opacity="0.65"
-          />
+          <!-- 頭 -->
+          <ellipse cx="75" cy="68" rx="46" ry="39"
+            fill="#e7b98f"/>
 
-          <ellipse
-            cx="211"
-            cy="174"
-            rx="15"
-            ry="9"
-            fill="#F4B5B5"
-            opacity="0.65"
-          />
+          <ellipse cx="75" cy="83" rx="31" ry="19"
+            fill="#fff0dc"/>
 
           <!-- 眼睛 -->
-          <g class="eye">
-            <ellipse cx="119" cy="137" rx="9" ry="12" fill="#49342B"/>
-            <circle cx="122" cy="133" r="3.5" fill="#FFFFFF"/>
-          </g>
+          <circle cx="59" cy="67" r="4" fill="#59443a"/>
+          <circle cx="91" cy="67" r="4" fill="#59443a"/>
 
-          <g class="eye">
-            <ellipse cx="181" cy="137" rx="9" ry="12" fill="#49342B"/>
-            <circle cx="184" cy="133" r="3.5" fill="#FFFFFF"/>
-          </g>
-
-          <!-- 笑眼 -->
-          <g
-            class="happy-eye"
-            fill="none"
-            stroke="#49342B"
-            stroke-width="5"
-            stroke-linecap="round"
-          >
-            <path d="M107 140 Q119 125 131 140"/>
-            <path d="M169 140 Q181 125 193 140"/>
-          </g>
-
-          <!-- 睡覺眼睛 -->
-          <g
-            class="sleep-eye"
-            fill="none"
-            stroke="#49342B"
-            stroke-width="4"
-            stroke-linecap="round"
-          >
-            <path d="M108 140 Q119 146 130 140"/>
-            <path d="M170 140 Q181 146 192 140"/>
-          </g>
+          <!-- 腮紅 -->
+          <ellipse cx="43" cy="82" rx="9" ry="5"
+            fill="#efa8a2" opacity=".7"/>
+          <ellipse cx="107" cy="82" rx="9" ry="5"
+            fill="#efa8a2" opacity=".7"/>
 
           <!-- 鼻子 -->
-          <path
-            d="M142 163 Q150 155 158 163
-               Q156 173 150 173
-               Q144 173 142 163Z"
-            fill="#E98FA3"
-            stroke="#D47B91"
-            stroke-width="1.5"
-          />
+          <path d="M70 78 Q75 73 80 78 Q75 85 70 78"
+            fill="#bd7775"/>
 
           <!-- 嘴巴 -->
-          <g
-            class="hamster-mouth"
-            fill="none"
-            stroke="#805849"
-            stroke-width="3"
-            stroke-linecap="round"
-          >
-            <path d="M150 173 L150 181"/>
-            <path d="M150 181 Q141 189 135 181"/>
-            <path d="M150 181 Q159 189 165 181"/>
-          </g>
+          <path d="M75 84 Q69 91 65 85 M75 84 Q81 91 85 85"
+            stroke="#795b50" stroke-width="2"
+            fill="none" stroke-linecap="round"/>
 
-          <!-- 鬍鬚 -->
-          <g
-            stroke="#B99A83"
-            stroke-width="2"
-            stroke-linecap="round"
-            opacity="0.8"
-          >
-            <path d="M103 169 L66 160"/>
-            <path d="M103 179 L61 179"/>
-            <path d="M105 188 L70 198"/>
+          <!-- 手 -->
+          <ellipse class="hand-left" cx="43" cy="105"
+            rx="11" ry="7" fill="#f6d5b6"/>
+          <ellipse class="hand-right" cx="107" cy="105"
+            rx="11" ry="7" fill="#f6d5b6"/>
 
-            <path d="M197 169 L234 160"/>
-            <path d="M197 179 L239 179"/>
-            <path d="M195 188 L230 198"/>
-          </g>
-
-          <!-- 小手 -->
-          <ellipse cx="118" cy="250" rx="25" ry="19" fill="#FFF0D9"/>
-          <ellipse cx="182" cy="250" rx="25" ry="19" fill="#FFF0D9"/>
-
-          <!-- 小爪子 -->
-          <g
-            stroke="#D6A47F"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path d="M108 249 L108 258"/>
-            <path d="M118 250 L118 259"/>
-            <path d="M128 249 L128 258"/>
-
-            <path d="M172 249 L172 258"/>
-            <path d="M182 250 L182 259"/>
-            <path d="M192 249 L192 258"/>
-          </g>
-
-          <!-- 小腳 -->
-          <ellipse cx="102" cy="270" rx="27" ry="12" fill="#E8B58D"/>
-          <ellipse cx="198" cy="270" rx="27" ry="12" fill="#E8B58D"/>
+          <!-- 腳 -->
+          <ellipse class="foot-left" cx="57" cy="127"
+            rx="13" ry="7" fill="#eaa99d"/>
+          <ellipse class="foot-right" cx="93" cy="127"
+            rx="13" ry="7" fill="#eaa99d"/>
 
         </g>
       </svg>
+    </div>
+  </div>
 
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-name">🍓 飽食度</div>
+      <div class="bar"><div class="fill" id="hunger"></div></div>
     </div>
 
-  </main>
-
-  <!-- 標題 -->
-  <header class="header">
-    <h1>🐹 小倉鼠的療癒小窩</h1>
-    <p>今天也一起慢慢生活吧。</p>
-  </header>
-
-  <!-- 狀態列 -->
-  <section class="status-grid">
-
-    <div class="status-card">
-      <div class="status-top">
-        <span>🌻 飽足度</span>
-        <span class="status-value" id="hungerValue">70</span>
-      </div>
-
-      <div class="progress">
-        <div class="progress-fill fill-hunger" id="hungerBar"></div>
-      </div>
+    <div class="stat">
+      <div class="stat-name">💗 心情</div>
+      <div class="bar"><div class="fill" id="happy"></div></div>
     </div>
 
-    <div class="status-card">
-      <div class="status-top">
-        <span>💗 心情值</span>
-        <span class="status-value" id="moodValue">70</span>
-      </div>
-
-      <div class="progress">
-        <div class="progress-fill fill-mood" id="moodBar"></div>
-      </div>
+    <div class="stat">
+      <div class="stat-name">⚡ 體力</div>
+      <div class="bar"><div class="fill" id="energy"></div></div>
     </div>
 
-    <div class="status-card">
-      <div class="status-top">
-        <span>🍃 活力值</span>
-        <span class="status-value" id="energyValue">70</span>
-      </div>
-
-      <div class="progress">
-        <div class="progress-fill fill-energy" id="energyBar"></div>
-      </div>
+    <div class="stat">
+      <div class="stat-name">🫧 清潔度</div>
+      <div class="bar"><div class="fill" id="clean"></div></div>
     </div>
+  </div>
 
-  </section>
+  <div class="buttons">
+    <button onclick="feed()">🍓 餵食</button>
+    <button onclick="pet()">💗 摸摸</button>
+    <button onclick="play()">🎾 玩耍</button>
+    <button onclick="cleanCage()">🧹 清潔</button>
+    <button onclick="sleep()">🌙 睡覺</button>
+  </div>
 
-  <!-- 訊息 -->
-  <p class="message" id="message">
-    小倉鼠正在小窩裡散步 ♡
-  </p>
-
-  <!-- 互動按鈕 -->
-  <section class="action-grid">
-
-    <button class="action-button" id="feedBtn">
-      <span class="icon">🌻</span>
-      餵食葵花籽
-    </button>
-
-    <button class="action-button" id="petBtn">
-      <span class="icon">🤍</span>
-      輕輕撫摸
-    </button>
-
-    <button class="action-button" id="wheelBtn">
-      <span class="icon">🎡</span>
-      跑滾輪運動
-    </button>
-
-    <button class="action-button" id="sleepBtn">
-      <span class="icon">🌙</span>
-      讓牠睡覺
-    </button>
-
-  </section>
-
-  <!-- 累計紀錄 -->
-  <footer class="footer">
-
-    <div class="counter">
-      <span>🌻 餵食 <b id="feedCount">0</b> 次</span>
-      <span>🤍 撫摸 <b id="petCount">0</b> 次</span>
-    </div>
-
-    <button class="reset-button" id="resetBtn">
-      重置
-    </button>
-
-  </footer>
+  <div class="message" id="message">
+    小倉鼠正在等你陪牠玩！
+  </div>
 
 </div>
 
 <script>
-/* =====================================
-   1. 遊戲資料與保存
-===================================== */
-
-const STORAGE_KEY = "littleHamsterMVP";
-
-const defaultState = {
-  hunger: 70,
-  mood: 70,
-  energy: 70,
-  feedCount: 0,
-  petCount: 0
-};
-
-function loadState() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved) {
-      const data = JSON.parse(saved);
-
-      return {
-        hunger: clamp(Number(data.hunger ?? 70)),
-        mood: clamp(Number(data.mood ?? 70)),
-        energy: clamp(Number(data.energy ?? 70)),
-        feedCount: Math.max(0, Number(data.feedCount ?? 0)),
-        petCount: Math.max(0, Number(data.petCount ?? 0))
-      };
-    }
-  } catch (error) {
-    console.warn("讀取資料失敗", error);
-  }
-
-  return { ...defaultState };
-}
-
-let state = loadState();
-
-function clamp(value) {
-  return Math.max(0, Math.min(100, Math.round(value)));
-}
-
-function saveState() {
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(state)
-    );
-  } catch (error) {
-    console.warn("保存資料失敗", error);
-  }
-}
-
-/* =====================================
-   2. DOM 元素
-===================================== */
-
 const hamster = document.getElementById("hamster");
-const stage = document.getElementById("stage");
+const scene = document.getElementById("scene");
+const speech = document.getElementById("speech");
 const message = document.getElementById("message");
-const particleLayer = document.getElementById("particleLayer");
 
-const buttons = {
-  feed: document.getElementById("feedBtn"),
-  pet: document.getElementById("petBtn"),
-  wheel: document.getElementById("wheelBtn"),
-  sleep: document.getElementById("sleepBtn")
+let stats = {
+  hunger: 80,
+  happy: 80,
+  energy: 80,
+  clean: 80
 };
 
-/* =====================================
-   3. 更新狀態介面
-===================================== */
+let sleeping = false;
+let walkTimer = null;
+let currentX = 40;
+let currentY = 48;
+let direction = 1;
 
-function updateUI() {
-  ["hunger", "mood", "energy"].forEach(key => {
-    const value = state[key];
+function updateStats() {
+  for (const key in stats) {
+    stats[key] = Math.max(0, Math.min(100, stats[key]));
+    document.getElementById(key).style.width =
+      stats[key] + "%";
+  }
 
-    document.getElementById(key + "Value").textContent = value;
-    document.getElementById(key + "Bar").style.width = value + "%";
-  });
-
-  document.getElementById("feedCount").textContent = state.feedCount;
-  document.getElementById("petCount").textContent = state.petCount;
-
-  buttons.wheel.disabled = state.energy < 10;
-
-  saveState();
+  localStorage.setItem("hamsterStats", JSON.stringify(stats));
 }
 
-function showMessage(text) {
+function loadStats() {
+  const saved = localStorage.getItem("hamsterStats");
+
+  if (saved) {
+    try {
+      const data = JSON.parse(saved);
+      for (const key in stats) {
+        if (typeof data[key] === "number") {
+          stats[key] = data[key];
+        }
+      }
+    } catch (e) {}
+  }
+
+  updateStats();
+}
+
+function say(text) {
+  speech.textContent = text;
   message.textContent = text;
 }
 
-/* =====================================
-   4. 倉鼠動畫狀態
-===================================== */
-
-let actionTimer = null;
-let currentAction = "idle";
-
-function setHamsterState(newState, duration = 1800) {
-  currentAction = newState;
-
-  hamster.classList.remove(
-    "idle",
-    "walking",
-    "eating",
-    "happy",
-    "sleeping"
-  );
-
-  hamster.classList.add(newState);
-
-  clearTimeout(actionTimer);
+function stopWalking() {
   clearTimeout(walkTimer);
-
-  isWalking = false;
-
-  if (newState !== "sleeping") {
-    actionTimer = setTimeout(() => {
-      hamster.classList.remove(newState);
-      hamster.classList.add("idle");
-
-      currentAction = "idle";
-
-      // 動作結束後繼續散步
-      scheduleNextWalk();
-    }, duration);
-  }
+  hamster.classList.remove("walking");
 }
 
-/* =====================================
-   5. 隨機散步 AI
-===================================== */
-
-// 是否正在移動
-let isWalking = false;
-
-// 散步計時器
-let walkTimer = null;
-
-// 避免太頻繁移動
-let lastPosition = {
-  x: 0,
-  y: 0
-};
-
-// 取得適合散步的位置
-function getRandomPosition() {
-  const width = stage.clientWidth;
-  const height = stage.clientHeight;
-
-  const hamsterWidth = hamster.offsetWidth;
-  const hamsterHeight = hamster.offsetHeight;
-
-  // 避開介面與畫面邊界
-  const marginX = hamsterWidth * 0.65;
-
-  const minX = marginX;
-  const maxX = width - marginX;
-
-  const minY = Math.min(200, height * 0.25);
-
-  const bottomSpace =
-    window.innerWidth < 600 ? 290 : 160;
-
-  const maxY = Math.max(
-    minY + 30,
-    height - bottomSpace
-  );
-
-  return {
-    x: minX + Math.random() * Math.max(1, maxX - minX),
-    y: minY + Math.random() * Math.max(1, maxY - minY)
-  };
-}
-
-// 安排下一次散步
-function scheduleNextWalk() {
-  clearTimeout(walkTimer);
-
-  // 睡覺時不散步
-  if (currentAction === "sleeping") {
-    return;
-  }
-
-  // 隨機停留 1.5～4 秒
-  const delay = 1500 + Math.random() * 2500;
-
-  walkTimer = setTimeout(() => {
-    walkToRandomPosition();
-  }, delay);
-}
-
-// 移動到隨機位置
 function walkToRandomPosition() {
-  if (currentAction !== "idle") {
-    scheduleNextWalk();
-    return;
+  if (sleeping) return;
+
+  const maxX = 85;
+  const minX = 12;
+
+  // 隨機改變方向，並讓移動距離足夠明顯
+  if (Math.random() < 0.3) {
+    direction *= -1;
   }
 
-  const target = getRandomPosition();
+  let distance = 15 + Math.random() * 30;
+  let targetX = currentX + direction * distance;
 
-  const currentX =
-    parseFloat(hamster.style.left) ||
-    stage.clientWidth / 2;
-
-  const currentY =
-    parseFloat(hamster.style.top) ||
-    stage.clientHeight * 0.55;
-
-  // 避免移動距離太短
-  const distance = Math.hypot(
-    target.x - currentX,
-    target.y - currentY
-  );
-
-  if (distance < 100) {
-    scheduleNextWalk();
-    return;
+  if (targetX > maxX) {
+    targetX = maxX;
+    direction = -1;
   }
 
-  // 根據移動方向轉身
-  const direction = target.x >= currentX ? 1 : -1;
+  if (targetX < minX) {
+    targetX = minX;
+    direction = 1;
+  }
 
+  let targetY = 42 + Math.random() * 18;
+
+  // 讓倉鼠面向移動方向
   hamster.style.transform =
-    `translate(-50%, -50%) scaleX(${direction})`;
+    direction < 0
+      ? "translate(-50%, -50%) scaleX(-1)"
+      : "translate(-50%, -50%) scaleX(1)";
 
-  hamster.style.left = target.x + "px";
-  hamster.style.top = target.y + "px";
+  currentX = targetX;
+  currentY = targetY;
 
-  hamster.classList.remove("idle");
   hamster.classList.add("walking");
+  hamster.style.left = currentX + "%";
+  hamster.style.top = currentY + "%";
 
-  isWalking = true;
-
-  // 根據距離調整走路時間
-  const duration = Math.min(
-    3800,
-    Math.max(1400, distance * 5)
-  );
-
-  // CSS transition 時間與移動時間一致
-  hamster.style.transitionDuration =
-    (duration / 1000) + "s";
-
-  clearTimeout(walkTimer);
-
+  // 走完後停止腳步動畫
   walkTimer = setTimeout(() => {
     hamster.classList.remove("walking");
-    hamster.classList.add("idle");
 
-    hamster.style.transitionDuration = "2.2s";
-
-    isWalking = false;
-
-    lastPosition = target;
-
-    // 停下來休息，再繼續下一次
-    scheduleNextWalk();
-  }, duration);
+    if (!sleeping) {
+      walkTimer = setTimeout(walkToRandomPosition,
+        500 + Math.random() * 1000);
+    }
+  }, 1200);
 }
 
-// 初始化位置
-function initHamsterWalk() {
-  const start = getRandomPosition();
-
-  hamster.style.left = start.x + "px";
-  hamster.style.top = start.y + "px";
-
-  hamster.style.transform =
-    "translate(-50%, -50%) scaleX(1)";
-
-  lastPosition = start;
-
-  scheduleNextWalk();
-}
-
-// 瀏覽器視窗大小改變時，保持倉鼠在畫面內
-window.addEventListener("resize", () => {
-  const position = getRandomPosition();
-
-  hamster.style.left = position.x + "px";
-  hamster.style.top = position.y + "px";
-});
-
-/* =====================================
-   6. 粒子效果
-===================================== */
-
-function createParticles(type, amount = 6) {
-  const symbols = {
-    heart: ["💗", "💕", "♡"],
-    seed: ["✦", "✧", "🌻"],
-    sleep: ["Z", "z", "Z"]
-  };
-
-  for (let i = 0; i < amount; i++) {
-    const particle = document.createElement("span");
-
-    particle.className = "particle";
-
-    const choices = symbols[type] || ["♡"];
-
-    particle.textContent =
-      choices[Math.floor(Math.random() * choices.length)];
-
-    particle.style.left =
-      (50 + Math.random() * 30 - 15) + "%";
-
-    particle.style.top =
-      (45 + Math.random() * 20) + "%";
-
-    particle.style.setProperty(
-      "--x",
-      (Math.random() * 150 - 75) + "px"
-    );
-
-    particle.style.setProperty(
-      "--r",
-      (Math.random() * 50 - 25) + "deg"
-    );
-
-    particleLayer.appendChild(particle);
-
-    setTimeout(() => {
-      particle.remove();
-    }, 1700);
+function startWalking() {
+  stopWalking();
+  if (!sleeping) {
+    walkTimer = setTimeout(walkToRandomPosition, 500);
   }
 }
 
-/* =====================================
-   7. Web Audio API
-===================================== */
+function feed() {
+  if (sleeping) wakeUp();
 
-let audioContext = null;
+  stats.hunger += 18;
+  stats.happy += 5;
+  stats.energy += 3;
 
-// 首次互動時解鎖音效
-function unlockAudio() {
-  const AudioClass =
-    window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioClass) return null;
-
-  if (!audioContext) {
-    audioContext = new AudioClass();
-  }
-
-  if (audioContext.state === "suspended") {
-    audioContext.resume();
-  }
-
-  return audioContext;
+  say("好好吃！謝謝你給我食物 🍓");
+  updateStats();
 }
 
-// 啃瓜子聲
-function playCrunch(offset = 0) {
-  const ctx = unlockAudio();
-  if (!ctx) return;
-
-  const start = ctx.currentTime + offset;
-
-  const bufferSize = Math.floor(ctx.sampleRate * 0.08);
-
-  const buffer = ctx.createBuffer(
-    1,
-    bufferSize,
-    ctx.sampleRate
-  );
-
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = "highpass";
-  filter.frequency.value = 1800 + Math.random() * 1500;
-
-  const gain = ctx.createGain();
-
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(0.13, start + 0.008);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.07);
-
-  noise.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-
-  noise.start(start);
-  noise.stop(start + 0.08);
-}
-
-function playEatingSound() {
-  for (let i = 0; i < 4; i++) {
-    playCrunch(i * 0.18);
-  }
-}
-
-// 撫摸音效
-function playHappySound() {
-  const ctx = unlockAudio();
-  if (!ctx) return;
-
-  [523.25, 659.25, 783.99].forEach((frequency, index) => {
-    const start = ctx.currentTime + index * 0.13;
-
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.07, start + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
-
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-
-    oscillator.start(start);
-    oscillator.stop(start + 0.31);
-  });
-}
-
-// 滾輪音效
-function playWheelSound() {
-  const ctx = unlockAudio();
-  if (!ctx) return;
-
-  for (let i = 0; i < 6; i++) {
-    const start = ctx.currentTime + i * 0.11;
-
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = 750 + Math.random() * 250;
-
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.045, start + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.045);
-
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-
-    oscillator.start(start);
-    oscillator.stop(start + 0.05);
-  }
-}
-
-/* =====================================
-   8. 餵食
-===================================== */
-
-buttons.feed.addEventListener("click", () => {
-  unlockAudio();
-
-  state.hunger = clamp(state.hunger + 18);
-  state.mood = clamp(state.mood + 5);
-  state.energy = clamp(state.energy - 3);
-
-  state.feedCount++;
-
-  setHamsterState("eating", 1800);
-
-  showMessage("咔滋、咔滋！小倉鼠吃得好開心 🌻");
-
-  createParticles("seed", 8);
-  playEatingSound();
-
-  updateUI();
-});
-
-/* =====================================
-   9. 撫摸
-===================================== */
-
-buttons.pet.addEventListener("click", () => {
-  unlockAudio();
-
-  state.mood = clamp(state.mood + 15);
-  state.energy = clamp(state.energy + 2);
-
-  state.petCount++;
-
-  setHamsterState("happy", 2200);
-
-  showMessage("小倉鼠舒服地瞇起眼睛，感受到你的溫柔 ♡");
-
-  createParticles("heart", 7);
-  playHappySound();
-
-  updateUI();
-});
-
-/* =====================================
-   10. 跑滾輪
-===================================== */
-
-buttons.wheel.addEventListener("click", () => {
-  unlockAudio();
-
-  if (state.energy < 10) {
-    showMessage("小倉鼠有點累了，先休息一下吧 🌙");
+function pet() {
+  if (sleeping) {
+    say("噓……小倉鼠正在睡覺 💤");
     return;
   }
 
-  state.mood = clamp(state.mood + 12);
-  state.energy = clamp(state.energy - 15);
-  state.hunger = clamp(state.hunger - 5);
+  stats.happy += 15;
+  say("啾啾！我最喜歡被摸摸了 💗");
+  updateStats();
+}
 
-  setHamsterState("happy", 1800);
+function play() {
+  if (sleeping) wakeUp();
 
-  showMessage("跑跑滾輪真有趣！小倉鼠充滿活力 🎡");
-
-  createParticles("heart", 3);
-  playWheelSound();
-
-  updateUI();
-});
-
-/* =====================================
-   11. 睡覺與喚醒
-===================================== */
-
-buttons.sleep.addEventListener("click", () => {
-  unlockAudio();
-
-  // 如果已經在睡覺，點擊按鈕就叫醒
-  if (currentAction === "sleeping") {
-    wakeHamster();
+  if (stats.energy < 15) {
+    say("我有點累了，想休息一下……");
     return;
   }
 
-  state.energy = clamp(state.energy + 25);
-  state.mood = clamp(state.mood + 5);
+  stats.happy += 20;
+  stats.energy -= 12;
+  stats.hunger -= 5;
 
-  setHamsterState("sleeping");
+  say("耶！一起玩球球！🎾");
+  updateStats();
+  startWalking();
+}
 
-  showMessage("噓……小倉鼠正在甜甜地睡覺 Zzz");
+function cleanCage() {
+  if (sleeping) wakeUp();
 
-  createParticles("sleep", 4);
+  stats.clean += 25;
+  stats.happy += 5;
 
-  updateUI();
-});
+  say("哇！家裡變乾淨了！🫧");
+  updateStats();
+}
 
-// 點擊倉鼠可以叫醒牠
-function wakeHamster() {
-  clearTimeout(walkTimer);
+function sleep() {
+  if (sleeping) {
+    wakeUp();
+    return;
+  }
 
-  currentAction = "idle";
+  sleeping = true;
+  stopWalking();
+  hamster.classList.add("sleeping");
 
+  say("晚安……小倉鼠睡著了 Zzz");
+}
+
+function wakeUp() {
+  sleeping = false;
   hamster.classList.remove("sleeping");
-  hamster.classList.add("idle");
 
-  showMessage("小倉鼠醒來了，伸了一個懶腰 ♡");
-
-  scheduleNextWalk();
+  say("早安！我睡飽了！☀️");
+  startWalking();
 }
 
-hamster.addEventListener("click", () => {
-  if (currentAction === "sleeping") {
-    wakeHamster();
-  }
-});
-
-/* =====================================
-   12. 重置
-===================================== */
-
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("要讓小倉鼠重新開始今天的生活嗎？")) {
-    return;
+function passiveChange() {
+  if (sleeping) {
+    stats.energy += 3;
+  } else {
+    stats.hunger -= 2;
+    stats.energy -= 1;
+    stats.clean -= 1;
+    stats.happy -= 1;
   }
 
-  clearTimeout(actionTimer);
-  clearTimeout(walkTimer);
+  updateStats();
+}
 
-  state = { ...defaultState };
+loadStats();
+startWalking();
 
-  currentAction = "idle";
-
-  hamster.classList.remove(
-    "walking",
-    "eating",
-    "happy",
-    "sleeping"
-  );
-
-  hamster.classList.add("idle");
-
-  hamster.style.transitionDuration = "2.2s";
-
-  particleLayer.innerHTML = "";
-
-  showMessage("小倉鼠回到最初的狀態，準備新的療癒日常 ♡");
-
-  updateUI();
-
-  initHamsterWalk();
-});
-
-/* =====================================
-   13. 初始化
-===================================== */
-
-updateUI();
-
-setHamsterState("idle");
-
-initHamsterWalk();
-
+// 每隔一段時間更新狀態
+setInterval(passiveChange, 12000);
 </script>
-
 </body>
 </html>
